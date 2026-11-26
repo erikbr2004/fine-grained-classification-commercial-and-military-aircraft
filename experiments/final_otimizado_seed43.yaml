@@ -1,0 +1,4 @@
+# COMPARACAO FINAL - modelo otimizado (configuracao da Fase 4), semente 43.
+extends: fase4_integrado.yaml
+experiment_name: final_otimizado_seed43
+seed: 43

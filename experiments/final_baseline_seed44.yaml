@@ -1,0 +1,6 @@
+# COMPARACAO FINAL - baseline (ResNet-50, DA0 + CE, learning rate do piloto) com a semente 44.
+extends: ../config.yaml
+experiment_name: final_baseline_seed44
+seed: 44
+require_model_lr: true
+models: {enabled: [resnet50]}

@@ -1,0 +1,9 @@
+# FASE 4 - integracao: arquitetura escolhida + melhor augmentation (Fase 2) + melhor perda (Fase 3).
+# Substitua os marcadores pelos resultados das Fases 2 e 3 (ex.: augment_presets: [DA1, DA3] e
+# loss: {type: focal}). Se a melhor perda for a Cross-Entropy, este treino coincide com o melhor da Fase 2
+# e nao precisa ser rodado.
+extends: ../config.yaml
+experiment_name: fase4_integrado
+use_selected_model: true
+augment_presets: [DA1, DA3]
+loss: {type: ce}

@@ -1,0 +1,414 @@
+{
+ "frozen_at": "2026-11-08T13:15:22",
+ "note": "Fase 1: convnext_tiny, lr 3e-4 (lrs: resnet50 1e-4, convnext_tiny 3e-4, mobilenetv4_conv_medium 1e-4, dinov3_vits16plus 1e-4); Fase 2: [DA1, DA3] (DA6); Fase 3: ce (L1); Fase 4: integrado = fase2_DA6 (CE, sem treino novo)",
+ "protocol": {
+  "selected_model": "convnext_tiny",
+  "selected_augment_presets": [
+   "DA1",
+   "DA3"
+  ],
+  "selected_loss": "ce",
+  "minority_classes": 19,
+  "lr_grid": [
+   3e-05,
+   0.0001,
+   0.0003,
+   0.001
+  ],
+  "lr_tie_tolerance": 0.005
+ },
+ "code": {
+  "source_sha256": "c10fe39b6e1fe9fe",
+  "n_files": 42,
+  "git_commit": null,
+  "git_dirty": null
+ },
+ "n_runs": 35,
+ "runs": [
+  {
+   "experiment": "fase1_lr1e-03",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "543e8c8872532776",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.796888957040963,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "fase1_lr1e-03",
+   "model": "dinov3_vits16plus",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "9940a518485ecab8",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.7126259955106925,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "fase1_lr1e-03",
+   "model": "mobilenetv4_conv_medium",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "9226b4abc5f583d5",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.6893271605840776,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "fase1_lr1e-03",
+   "model": "resnet50",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "4acaf604ee9443e2",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.7588117038777227,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "fase1_lr1e-04",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "5db6d50075cbc4c7",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.7902501642378029,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "fase1_lr1e-04",
+   "model": "dinov3_vits16plus",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "65a5809ba388e480",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.8031547572195402,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "fase1_lr1e-04",
+   "model": "mobilenetv4_conv_medium",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "9b1b51cafaf61a96",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.7493059498952042,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "fase1_lr1e-04",
+   "model": "resnet50",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "a8b938bccc474a36",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.7956796143869294,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "fase1_lr3e-04",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "ecdf27f1ec84f005",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.8331459271762734,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "fase1_lr3e-04",
+   "model": "dinov3_vits16plus",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "77cfd3ae25b4fee2",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.8051194047432635,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "fase1_lr3e-04",
+   "model": "mobilenetv4_conv_medium",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "20c408e8ee88a05f",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.7410081629486359,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "fase1_lr3e-04",
+   "model": "resnet50",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "5a184babc49be673",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.7988757271977509,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "fase1_lr3e-05",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "be47fbc46f4f6f99",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.7346792908259842,
+   "code": "1d19dc769d81530b"
+  },
+  {
+   "experiment": "fase1_lr3e-05",
+   "model": "dinov3_vits16plus",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "098d2048b775fe66",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.6836834348853562,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "fase1_lr3e-05",
+   "model": "mobilenetv4_conv_medium",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "77b30d6ae0eb0580",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.6768292843088296,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "fase1_lr3e-05",
+   "model": "resnet50",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "cf2f461b88d392ee",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.7296212744349978,
+   "code": "1d19dc769d81530b"
+  },
+  {
+   "experiment": "fase2_DA1",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "1ba2c7f179cf715b",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.8470934531965603,
+   "code": "146f8d049862b8a2"
+  },
+  {
+   "experiment": "fase2_DA2",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "83628e0c91169138",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.8263565757042916,
+   "code": "146f8d049862b8a2"
+  },
+  {
+   "experiment": "fase2_DA3",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "9137ef573816ae28",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.8511910605665364,
+   "code": "146f8d049862b8a2"
+  },
+  {
+   "experiment": "fase2_DA4",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "b36d0818100e98b1",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.8521226627516915,
+   "code": "146f8d049862b8a2"
+  },
+  {
+   "experiment": "fase2_DA5",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "94569483ec62c11e",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.8441478082241733,
+   "code": "146f8d049862b8a2"
+  },
+  {
+   "experiment": "fase2_DA6",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "8dedaf7e733c8e6b",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.8643904504379175,
+   "code": "7abd06f6e0157b8b"
+  },
+  {
+   "experiment": "fase3_L2_weighted_ce",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "930af7173e90e59b",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.800084602525894,
+   "code": "7abd06f6e0157b8b"
+  },
+  {
+   "experiment": "fase3_L3_focal",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "a1778ea9ac6ada1d",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.8310137328908279,
+   "code": "7abd06f6e0157b8b"
+  },
+  {
+   "experiment": "final_baseline_seed43",
+   "model": "resnet50",
+   "run_id": "holdout",
+   "seed": 43,
+   "config_hash": "d9828f4b43d85b28",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.7882714190528995,
+   "code": "c10fe39b6e1fe9fe"
+  },
+  {
+   "experiment": "final_baseline_seed44",
+   "model": "resnet50",
+   "run_id": "holdout",
+   "seed": 44,
+   "config_hash": "8d514f9fb0c8c103",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.7866002682428513,
+   "code": "c10fe39b6e1fe9fe"
+  },
+  {
+   "experiment": "final_otimizado_seed43",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 43,
+   "config_hash": "d04cec08760057a4",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.8625671310623616,
+   "code": "c10fe39b6e1fe9fe"
+  },
+  {
+   "experiment": "final_otimizado_seed44",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 44,
+   "config_hash": "5e9c52d6810d5554",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.8633181253430801,
+   "code": "c10fe39b6e1fe9fe"
+  },
+  {
+   "experiment": "final_referencia_seed43",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 43,
+   "config_hash": "62dd39e19d4bbd5b",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.8267450344276555,
+   "code": "c10fe39b6e1fe9fe"
+  },
+  {
+   "experiment": "final_referencia_seed44",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 44,
+   "config_hash": "b7be54241f881332",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": false,
+   "val_f1_macro": 0.8095369701137629,
+   "code": "c10fe39b6e1fe9fe"
+  },
+  {
+   "experiment": "quick_check_protocolo",
+   "model": "convnext_tiny",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "053bc08a5776e623",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": true,
+   "val_f1_macro": 0.02299019654895486,
+   "code": "28fd2f112898607a"
+  },
+  {
+   "experiment": "quick_check_protocolo",
+   "model": "dinov3_vits16plus",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "b20d5329c77c4697",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": true,
+   "val_f1_macro": 0.10041915094184806,
+   "code": "c21c61441e53ca72"
+  },
+  {
+   "experiment": "quick_check_protocolo",
+   "model": "mobilenetv4_conv_large",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "4c0a8c46abbaa13e",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": true,
+   "val_f1_macro": 0.01358249593543711,
+   "code": "c21c61441e53ca72"
+  },
+  {
+   "experiment": "quick_check_protocolo",
+   "model": "mobilenetv4_conv_medium",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "e177f46247706361",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": true,
+   "val_f1_macro": 0.024188971247794778,
+   "code": "571b302414db0886"
+  },
+  {
+   "experiment": "quick_check_protocolo",
+   "model": "resnet50",
+   "run_id": "holdout",
+   "seed": 42,
+   "config_hash": "9b623c0a4d8042ea",
+   "manifest_fingerprint": "9499ca873d71c214",
+   "quick_mode": true,
+   "val_f1_macro": 0.03869319713475557,
+   "code": "28fd2f112898607a"
+  }
+ ]
+}

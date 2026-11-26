@@ -1,0 +1,9 @@
+{
+ "revealed_at": "2026-11-12T08:48:10",
+ "freeze_file": "PROTOCOLO_CONGELADO_20261112_084600.json",
+ "experiment": "fase2_DA6_emenda",
+ "model": "convnext_tiny",
+ "run_id": "holdout",
+ "n_test": 7858,
+ "test_f1_macro": 0.8674409678678929
+}

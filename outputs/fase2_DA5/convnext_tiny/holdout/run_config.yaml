@@ -1,0 +1,243 @@
+experiment_name: fase2_DA5
+paths:
+  military_dir: ../MilitaryUnified
+  commercial_dir: ../Comercial
+  manifests_dir: manifests
+  outputs_dir: outputs
+  weights_dir: weights
+  cache_dir: cache
+data:
+  commercial_label: comercial
+  image_extensions:
+  - .jpg
+  - .jpeg
+  - .png
+  - .bmp
+  - .webp
+  expected_num_classes: 77
+  verify_images: true
+  min_groups_per_class: 3
+duplicates:
+  hash_algorithm: sha256
+  conflict_policy: exclude
+  same_label_policy: keep_all
+  source_photo_grouping:
+    enabled: true
+    regex: ^(?P<source>[0-9a-f]{32})_\d+$
+  near_duplicates:
+    enabled: true
+    hash_size: 8
+    max_hamming: 4
+    action: group
+split:
+  mode: holdout
+  ratios:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+  seed: 42
+seed: 42
+deterministic: false
+device: auto
+num_workers: 8
+pin_memory: true
+amp: true
+amp_dtype: float16
+log_level: INFO
+keep_last_checkpoint: false
+image_size: 224
+eval_crop_pct: 1.0
+geometry:
+  mode: letterbox
+  pad_fill: mean
+  train_scale: null
+augment:
+  hflip: 0.0
+  rotation_deg: 0
+  brightness: 0.0
+  contrast: 0.0
+  saturation: 0.0
+  hue: 0.0
+  random_erasing: 0.0
+  random_erasing_scale:
+  - 0.02
+  - 0.33
+  random_erasing_ratio:
+  - 0.3
+  - 3.3
+  mixup_alpha: 0.0
+  cutmix_alpha: 1.0
+  mix_prob: 1.0
+  mix_switch_prob: 0.5
+  random_resized_crop_scale:
+  - 0.5
+  - 1.0
+  random_resized_crop_ratio:
+  - 0.75
+  - 1.3333
+  color_jitter: 0.0
+  auto_augment: none
+  randaugment:
+    num_ops: 2
+    magnitude: 9
+  degradation:
+    enabled: false
+    downscale_p: 0.3
+    downscale_min_side:
+    - 32
+    - 112
+    blur_p: 0.2
+    blur_sigma:
+    - 0.5
+    - 1.5
+    jpeg_p: 0.2
+    jpeg_quality:
+    - 30
+    - 75
+augment_presets:
+- DA5
+augment_preset_library:
+  DA1:
+    geometry:
+      train_scale:
+      - 0.75
+      - 1.0
+    augment:
+      hflip: 0.5
+      rotation_deg: 10
+  DA2:
+    augment:
+      brightness: 0.2
+      contrast: 0.2
+      saturation: 0.2
+      hue: 0.02
+  DA3:
+    augment:
+      random_erasing: 0.25
+  DA4:
+    augment:
+      mixup_alpha: 0.2
+  DA5:
+    augment:
+      cutmix_alpha: 1.0
+balancing:
+  strategy: none
+  power: 0.5
+  sampler_num_samples: null
+  sampler_replacement: true
+loss:
+  type: ce
+  label_smoothing: 0.0
+  class_weight_power: 1.0
+  focal_gamma: 2.0
+  focal_alpha: null
+train:
+  epochs: 50
+  batch_size: 128
+  optimizer: adamw
+  lr: 0.0001
+  weight_decay: 0.05
+  momentum: 0.9
+  scheduler: cosine
+  warmup_epochs: 1
+  min_lr_ratio: 0.01
+  step_size: 10
+  step_gamma: 0.1
+  label_smoothing: 0.0
+  grad_clip_norm: 5.0
+  early_stopping:
+    monitor: val_macro_f1
+    patience: 10
+    min_delta: 0.001
+protocol:
+  selected_model: convnext_tiny
+  selected_augment_presets: []
+  selected_loss: null
+  minority_classes: 19
+  lr_grid:
+  - 3.0e-05
+  - 0.0001
+  - 0.0003
+  - 0.001
+  lr_tie_tolerance: 0.005
+models:
+  enabled:
+  - convnext_tiny
+  resnet50:
+    kind: timm
+    label: ResNet-50
+    timm_name: resnet50.tv2_in1k
+    drop_path_rate: 0.1
+    lr: 0.0001
+  convnext_tiny:
+    kind: timm
+    label: ConvNeXt-Tiny
+    timm_name: convnext_tiny.fb_in1k
+    drop_path_rate: 0.1
+    lr: 0.0003
+  mobilenetv4_conv_medium:
+    kind: timm
+    label: MobileNetV4-Conv-Medium
+    timm_name: mobilenetv4_conv_medium.e500_r224_in1k
+    drop_path_rate: 0.1
+    amp_dtype: bfloat16
+    lr: 0.0001
+  dinov3_vits16plus:
+    kind: timm
+    label: DINOv3 ViT-S+/16
+    timm_name: vit_small_plus_patch16_dinov3.lvd1689m
+    global_pool: token
+    drop_path_rate: 0.1
+    amp_dtype: bfloat16
+    lr: 0.0001
+evaluation:
+  test_policy: sealed
+  batch_size: 128
+  topk:
+  - 1
+  - 5
+  metrics:
+  - accuracy
+  - balanced_accuracy
+  - precision
+  - recall
+  - f1
+  - top5_accuracy
+  - roc_auc_ovr
+  - average_precision
+  top_confusions: 30
+  bootstrap:
+    n_resamples: 1000
+    confidence: 0.95
+    unit: group
+    seed: 42
+  figure_dpi: 200
+benchmark:
+  devices:
+  - cuda
+  - cpu
+  n_images: 500
+  warmup: 50
+  repetitions: 500
+  batch_sizes_gpu:
+  - 1
+  - 32
+  - 128
+  batch_sizes_cpu:
+  - 1
+  - 32
+  latency_target_ms: 100
+use_selected_model: true
+quick_mode: false
+cv:
+  n_folds: 7
+  seed: 42
+  rounds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  stop_after_fold: null

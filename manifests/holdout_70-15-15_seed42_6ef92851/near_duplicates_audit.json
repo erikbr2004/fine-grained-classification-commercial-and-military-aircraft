@@ -1,0 +1,8 @@
+{
+ "method": "dHash 8x8 (64 bits), Hamming <= 4",
+ "n_pairs": 8725,
+ "pairs_identical_bytes": 6878,
+ "pairs_same_group": 8725,
+ "pairs_cross_partition": 0,
+ "pairs_test_train": 0
+}

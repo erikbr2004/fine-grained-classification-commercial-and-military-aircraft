@@ -1,0 +1,58 @@
+{
+ "mode": "holdout",
+ "checks": {
+  "todos_validos_tem_particao": {
+   "passed": true,
+   "detail": ""
+  },
+  "caminhos_absolutos_existentes": {
+   "passed": true,
+   "detail": "existencia conferida em amostra de 500 arquivos"
+  },
+  "caminhos_unicos": {
+   "passed": true,
+   "detail": ""
+  },
+  "todas_as_classes_com_imagens": {
+   "passed": true,
+   "detail": "77 rotulos de 77 classes"
+  },
+  "grupo_em_uma_unica_particao": {
+   "passed": true,
+   "detail": ""
+  },
+  "hash_identico_em_uma_unica_particao": {
+   "passed": true,
+   "detail": ""
+  },
+  "foto_fonte_em_uma_unica_particao": {
+   "passed": true,
+   "detail": ""
+  },
+  "particoes_disjuntas": {
+   "passed": true,
+   "detail": "por caminho, por hash de conteudo e por grupo"
+  },
+  "arquivos_de_particao_iguais_ao_indice": {
+   "passed": true,
+   "detail": "train/val/test.csv cobrem exatamente as imagens validas"
+  },
+  "todas_as_classes_em_treino_validacao_e_teste": {
+   "passed": true,
+   "detail": ""
+  },
+  "quase_duplicatas_na_mesma_particao": {
+   "passed": true,
+   "detail": "8725 pares dHash"
+  },
+  "proporcoes_gerais": {
+   "passed": true,
+   "detail": "train 69.99% / val 15.01% / test 15.00% (tolerancia 0.50 p.p.)"
+  },
+  "proporcoes_por_classe": {
+   "passed": true,
+   "detail": "tolerancia max(3 imagens, 1% da classe); maiores desvios (p.p.): KIZILELMA: 0.37; B21: 0.34; Z19: 0.28; An22: 0.25"
+  }
+ },
+ "all_passed": true
+}

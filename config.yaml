@@ -1,0 +1,221 @@
+# =============================================================================
+# aircraft-comparison - CONFIGURACAO BASE DO PROTOCOLO EXPERIMENTAL REVISADO
+# Classificacao multiclasse unica com 77 rotulos: 76 modelos militares (subpastas de military_dir)
+# + "comercial" (todas as imagens de commercial_dir). Holdout 70/15/15 estratificado por classe.
+#
+# Cada fase do protocolo usa um YAML em experiments/ que HERDA deste arquivo (extends) e muda so o
+# necessario. Caminhos relativos sao resolvidos a partir da pasta deste arquivo.
+# A configuracao da fase exploratoria (validacao cruzada) esta em experiments/legado/.
+# =============================================================================
+
+experiment_name: 01_holdout         # cada YAML de experiments/ define o seu
+
+paths:
+  military_dir: ../MilitaryUnified  # MilitaryUnified/<MODELO>/<IMAGENS>
+  commercial_dir: ../Comercial      # Comercial/<IMAGENS>
+  manifests_dir: manifests          # particoes persistentes (reutilizadas sem novo sorteio)
+  outputs_dir: outputs              # resultados por experimento/modelo
+  weights_dir: weights              # pesos baixados (legado: YOLO)
+  cache_dir: cache                  # hashes, dHash e tamanhos das imagens em cache
+
+data:
+  commercial_label: comercial
+  image_extensions: [".jpg", ".jpeg", ".png", ".bmp", ".webp"]
+  expected_num_classes: 77          # validado ao indexar; erro se diferente
+  verify_images: true               # abre cada arquivo com PIL.verify(); corrompidos sao excluidos e relatados
+  min_groups_per_class: 3           # cada classe precisa de grupos independentes para treino, validacao e teste
+
+# --- Duplicatas e agrupamento (antes da divisao, contra vazamento) ------------
+duplicates:
+  hash_algorithm: sha256            # copias byte a byte, mesmo com nomes diferentes
+  conflict_policy: exclude          # copias identicas com rotulos diferentes: exclude | keep_all | majority
+  same_label_policy: keep_all       # copias com o mesmo rotulo: keep_all (mesma particao) | keep_one
+  source_photo_grouping:            # recortes da mesma foto-fonte (<md5>_<k>.jpg) ficam juntos
+    enabled: true
+    regex: '^(?P<source>[0-9a-f]{32})_\d+$'
+  near_duplicates:                  # quase-duplicatas (mesma foto redimensionada/recomprimida)
+    enabled: true
+    hash_size: 8                    # dHash de 64 bits
+    max_hamming: 4
+    action: group                   # group -> mesma particao | report -> apenas relata
+
+# --- Divisao dos dados (protocolo: holdout) ----------------------------------
+split:
+  mode: holdout                     # holdout (protocolo) | cv (fase exploratoria)
+  ratios: {train: 0.70, val: 0.15, test: 0.15}
+  seed: 42                          # semente da divisao (independente da semente de treino)
+
+# --- Reprodutibilidade e hardware ----------------------------------------------
+seed: 42                            # semente de treino; a comparacao final repete com 43 e 44
+deterministic: false                # true -> torch.use_deterministic_algorithms (mais lento; ver README)
+device: auto                        # auto | cuda | cpu   (ROCm aparece como "cuda" no PyTorch)
+num_workers: 8
+pin_memory: true
+amp: true                           # precisao mista
+amp_dtype: float16                  # padrao das CNNs; o ViT usa bfloat16 (models.<m>.amp_dtype)
+log_level: INFO
+keep_last_checkpoint: false         # last.pt so serve para retomar; best.pt e sempre mantido
+
+# --- Pre-processamento deterministico (treino, validacao e teste) --------------
+image_size: 224
+eval_crop_pct: 1.0                  # so no modo crop (fase exploratoria)
+geometry:
+  mode: letterbox                   # lado maior -> 224 e preenchimento ate o quadrado: nada da aeronave e cortado
+  pad_fill: mean                    # preenchimento na cor media da normalizacao do checkpoint
+  train_scale: null                 # null = letterbox centralizado tambem no treino (DA0); DA1 muda
+
+# --- Augmentation: DA0 (referencia) = NENHUMA transformacao aleatoria ----------
+# Os presets DA1..DA5 (abaixo) ligam um bloco cada; o DA6 combina dois deles.
+augment:
+  hflip: 0.0                        # probabilidade de flip horizontal (nunca ha flip vertical)
+  rotation_deg: 0                   # rotacao maxima em graus
+  brightness: 0.0                   # variacoes fotometricas (torchvision ColorJitter)
+  contrast: 0.0
+  saturation: 0.0
+  hue: 0.0
+  random_erasing: 0.0               # probabilidade de Random Erasing
+  random_erasing_scale: [0.02, 0.33]  # fracao da area apagada
+  random_erasing_ratio: [0.3, 3.3]
+  mixup_alpha: 0.0                  # 0 desliga
+  cutmix_alpha: 0.0                 # 0 desliga
+  mix_prob: 1.0                     # fracao dos lotes misturados (com MixUp/CutMix ligados)
+  mix_switch_prob: 0.5              # com os dois ligados: chance de CutMix em vez de MixUp
+  # opcoes da fase exploratoria, desligadas no protocolo:
+  random_resized_crop_scale: [0.5, 1.0]
+  random_resized_crop_ratio: [0.75, 1.3333]
+  color_jitter: 0.0
+  auto_augment: none
+  randaugment: {num_ops: 2, magnitude: 9}
+  degradation: {enabled: false, downscale_p: 0.3, downscale_min_side: [32, 112], blur_p: 0.2,
+                blur_sigma: [0.5, 1.5], jpeg_p: 0.2, jpeg_quality: [30, 75]}
+
+augment_presets: []                 # lista de presets aplicados (ex.: [DA1] ou [DA1, DA3])
+augment_preset_library:             # valores fixados ANTES da avaliacao (secao 4 do protocolo)
+  DA1:                              # geometrico: flip, rotacao, zoom e translacao sem cortar a aeronave
+    geometry: {train_scale: [0.75, 1.0]}
+    augment: {hflip: 0.5, rotation_deg: 10}
+  DA2:                              # fotometrico
+    augment: {brightness: 0.2, contrast: 0.2, saturation: 0.2, hue: 0.02}
+  DA3:                              # oclusao
+    augment: {random_erasing: 0.25}
+  DA4:                              # oclusao em varios blocos: Random Erasing do timm (emenda de 2026-11-11;
+                                    # substitui o MixUp alfa 0,2, que saiu do estudo). Mesmos p, area total,
+                                    # proporcao e ruido por pixel do DA3, mas a area e dividida entre 1 a 3 blocos
+    augment:
+      random_erasing_timm: {probability: 0.25, mode: pixel, min_area: 0.02, max_area: 0.33, min_aspect: 0.3,
+                            max_aspect: 3.3, min_count: 1, max_count: 3}
+  DA5:                              # oclusao guiada pelo conteudo: GBGM (Xia et al., 2025; emenda de 2026-11-11;
+                                    # substitui o CutMix alfa 1,0, que saiu do estudo). Algoritmo 1 do artigo, sem
+                                    # codigo oficial: convencoes em aircmp/gbgm.py e no README (secao 15)
+    augment:
+      gbgm: {probability: 1.0, block: 32, stage1_ratio: 0.10, stage2_ratio: 0.10, center: 2, epsilon: 0.01}
+
+# --- Amostragem: natural em todas as fases (sem sampler balanceado) -------------
+balancing:
+  strategy: none
+  power: 0.5
+  sampler_num_samples: null
+  sampler_replacement: true
+
+# --- Funcao de perda (Fase 3) -------------------------------------------------
+loss:
+  type: ce                          # ce (L1) | weighted_ce (L2) | focal (L3)
+  label_smoothing: 0.0              # sem suavizacao em todo o estudo
+  class_weight_power: 1.0           # weighted_ce: w_c proporcional a (1/n_c)^1, n_c contado SO no treino,
+                                    # normalizado para media 1 sobre as amostras de treino
+  focal_gamma: 2.0                  # focal: gamma (Lin et al., 2017)
+  focal_alpha: null                 # null = sem ponderacao por classe na focal
+
+# --- Treino (receita de referencia, igual para todas as arquiteturas) -----------
+train:
+  epochs: 50                        # orcamento maximo
+  batch_size: 128
+  optimizer: adamw
+  lr: 1.0e-4                        # so usado quando models.<m>.lr e null (piloto: cada YAML define)
+  weight_decay: 0.05                # nao se aplica a bias e normalizacoes
+  momentum: 0.9                     # so para sgd
+  scheduler: cosine
+  warmup_epochs: 1
+  min_lr_ratio: 0.01
+  step_size: 10
+  step_gamma: 0.1
+  label_smoothing: 0.0              # (legado) a suavizacao do protocolo esta em loss.label_smoothing
+  grad_clip_norm: 5.0
+  early_stopping:
+    monitor: val_macro_f1           # checkpoint e parada pela F1 macro da validacao
+    patience: 10                    # emenda ao protocolo (era 5), justificada pelos experimentos exploratorios
+    min_delta: 0.001
+
+# --- Escolhas do protocolo (preencher ao fim de cada fase) ---------------------
+protocol:
+  selected_model: convnext_tiny              # arquitetura escolhida na Fase 1 (ex.: convnext_tiny)
+  selected_augment_presets: [DA1, DA4]      # politica escolhida na Fase 2 (registro; emenda de 11/11/2026,
+                                            # no 1o congelamento era [DA1, DA3])
+  selected_loss: ce               # perda escolhida na Fase 3 (registro)
+  minority_classes: 19              # quartil inferior (77/4) das classes por numero de imagens
+  lr_grid: [3.0e-5, 1.0e-4, 3.0e-4, 1.0e-3]
+  lr_tie_tolerance: 0.005           # diferenca de F1 macro abaixo disso -> menor learning rate
+
+# --- Arquiteturas (Fase 1): pesos pre-treinados + fine-tuning completo ----------
+# lr: learning rate escolhido no piloto (Fase 1). null = ainda nao escolhido.
+models:
+  enabled: [resnet50, convnext_tiny, mobilenetv4_conv_medium, dinov3_vits16plus]
+  resnet50:
+    kind: timm
+    label: ResNet-50
+    timm_name: resnet50.tv2_in1k            # torchvision V2, ImageNet-1k, BSD-3-Clause
+    drop_path_rate: 0.1
+    lr: 0.0001
+  convnext_tiny:
+    kind: timm
+    label: ConvNeXt-Tiny
+    timm_name: convnext_tiny.fb_in1k        # Meta, ImageNet-1k, Apache-2.0
+    drop_path_rate: 0.1
+    lr: 0.0003
+  mobilenetv4_conv_medium:          # substitui a Conv-Large (~4,4 min/epoca; a Medium e ~1,9x mais rapida)
+    kind: timm
+    label: MobileNetV4-Conv-Medium
+    timm_name: mobilenetv4_conv_medium.e500_r224_in1k  # ImageNet-1k (treinado em 224 px), Apache-2.0
+    drop_path_rate: 0.1
+    amp_dtype: bfloat16             # em fp16 (ROCm/MIOpen) os gradientes saem NaN em todo passo; bf16 treina normal
+    lr: 0.0001
+  dinov3_vits16plus:
+    kind: timm
+    label: DINOv3 ViT-S+/16
+    timm_name: vit_small_plus_patch16_dinov3.lvd1689m  # LVD-1689M (autossupervisionado), DINOv3 License
+    global_pool: token              # token CLS, como no DINOv3 original
+    drop_path_rate: 0.1
+    amp_dtype: bfloat16             # faixa numerica do fp32 (mais seguro para atencao)
+    lr: 0.0001
+
+# --- Avaliacao ----------------------------------------------------------------
+evaluation:
+  test_policy: sealed               # teste oculto ate `freeze`; avaliado so por `reveal-test`
+  batch_size: 128
+  topk: [1, 5]
+  metrics: [accuracy, balanced_accuracy, precision, recall, f1, top5_accuracy, roc_auc_ovr, average_precision]
+  top_confusions: 30
+  bootstrap:
+    n_resamples: 1000
+    confidence: 0.95
+    unit: group                     # reamostra grupos correlacionados, nao imagens isoladas
+    seed: 42
+  figure_dpi: 200
+
+# --- Eficiencia de inferencia (secao 9) -----------------------------------------
+benchmark:
+  devices: [cuda, cpu]
+  n_images: 500                     # amostra fixa da VALIDACAO para o pipeline completo
+  warmup: 50
+  repetitions: 500
+  batch_sizes_gpu: [1, 32, 128]
+  batch_sizes_cpu: [1, 32]
+  latency_target_ms: 100            # meta de engenharia (10 classificacoes por segundo)
+
+# --- Modo rapido (verificacao do fluxo) ----------------------------------------
+quick:
+  experiment_name: quick_check_protocolo
+  subset_per_class: {train: 16, val: 4, test: 4}
+  num_workers: 4
+  train: {epochs: 2, batch_size: 32, warmup_epochs: 0, early_stopping: {patience: 2}}
+  evaluation: {bootstrap: {n_resamples: 100}}

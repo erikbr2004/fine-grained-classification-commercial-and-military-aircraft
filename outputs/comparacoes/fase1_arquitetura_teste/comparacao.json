@@ -1,0 +1,461 @@
+{
+ "split": "test",
+ "runs": [
+  {
+   "name": "ResNet50",
+   "experiment": "fase1_lr1e-04",
+   "model": "resnet50",
+   "dir": "C:\\Users\\ConveX\\Desktop\\tcc2\\aircraft-comparison\\outputs\\fase1_lr1e-04\\resnet50\\holdout"
+  },
+  {
+   "name": "ConvNeXt",
+   "experiment": "fase1_lr3e-04",
+   "model": "convnext_tiny",
+   "dir": "C:\\Users\\ConveX\\Desktop\\tcc2\\aircraft-comparison\\outputs\\fase1_lr3e-04\\convnext_tiny\\holdout"
+  },
+  {
+   "name": "MobileNetV4",
+   "experiment": "fase1_lr1e-04",
+   "model": "mobilenetv4_conv_medium",
+   "dir": "C:\\Users\\ConveX\\Desktop\\tcc2\\aircraft-comparison\\outputs\\fase1_lr1e-04\\mobilenetv4_conv_medium\\holdout"
+  },
+  {
+   "name": "DINOv3",
+   "experiment": "fase1_lr1e-04",
+   "model": "dinov3_vits16plus",
+   "dir": "C:\\Users\\ConveX\\Desktop\\tcc2\\aircraft-comparison\\outputs\\fase1_lr1e-04\\dinov3_vits16plus\\holdout"
+  }
+ ],
+ "points": {
+  "ResNet50#0": {
+   "f1_macro": 0.7869204061352454,
+   "accuracy": 0.810766098243828,
+   "balanced_accuracy": 0.7868193208006626,
+   "precision_macro": 0.7952039407109734,
+   "recall_macro": 0.7868193208006626,
+   "f1_weighted": 0.8092003201960751,
+   "minority_f1_macro": 0.7845136899416643
+  },
+  "ConvNeXt#1": {
+   "f1_macro": 0.8308431770459338,
+   "accuracy": 0.8486892339017562,
+   "balanced_accuracy": 0.828524725668755,
+   "precision_macro": 0.8399125044473781,
+   "recall_macro": 0.828524725668755,
+   "f1_weighted": 0.8486232694312187,
+   "minority_f1_macro": 0.8245081052086635
+  },
+  "MobileNetV4#2": {
+   "f1_macro": 0.7537284897254483,
+   "accuracy": 0.7785696105879358,
+   "balanced_accuracy": 0.7512276059609982,
+   "precision_macro": 0.7624892339268784,
+   "recall_macro": 0.7512276059609982,
+   "f1_weighted": 0.7777712817574144,
+   "minority_f1_macro": 0.7538840007985013
+  },
+  "DINOv3#3": {
+   "f1_macro": 0.7926271523718916,
+   "accuracy": 0.8222193942479002,
+   "balanced_accuracy": 0.7893242723828029,
+   "precision_macro": 0.8046865781302874,
+   "recall_macro": 0.7893242723828029,
+   "f1_weighted": 0.8216772962960334,
+   "minority_f1_macro": 0.7636246941725615
+  }
+ },
+ "bootstrap": {
+  "method": "bootstrap percentil, 1000 reamostras, unidade=group, nivel=0.95",
+  "models": {
+   "ResNet50#0": {
+    "accuracy": {
+     "point": 0.810766098243828,
+     "ci_low": 0.800752858346496,
+     "ci_high": 0.8213158091011713
+    },
+    "balanced_accuracy": {
+     "point": 0.7868193208006626,
+     "ci_low": 0.7743275839710415,
+     "ci_high": 0.8001443822318809
+    },
+    "f1_macro": {
+     "point": 0.7869204061352455,
+     "ci_low": 0.7728366178697897,
+     "ci_high": 0.7980137434532912
+    },
+    "precision_macro": {
+     "point": 0.7952039407109734,
+     "ci_low": 0.7825966396499099,
+     "ci_high": 0.8087347715741333
+    },
+    "recall_macro": {
+     "point": 0.7868193208006626,
+     "ci_low": 0.7743275839710415,
+     "ci_high": 0.8001443822318809
+    },
+    "f1_weighted": {
+     "point": 0.8092003201960751,
+     "ci_low": 0.7986620667636168,
+     "ci_high": 0.8199007728030313
+    }
+   },
+   "ConvNeXt#1": {
+    "accuracy": {
+     "point": 0.8486892339017562,
+     "ci_low": 0.83928125913869,
+     "ci_high": 0.8578712881319598
+    },
+    "balanced_accuracy": {
+     "point": 0.828524725668755,
+     "ci_low": 0.8164399663947987,
+     "ci_high": 0.8401148976257746
+    },
+    "f1_macro": {
+     "point": 0.8308431770459338,
+     "ci_low": 0.8176094526603214,
+     "ci_high": 0.8398792517239262
+    },
+    "precision_macro": {
+     "point": 0.8399125044473781,
+     "ci_low": 0.8284087146797988,
+     "ci_high": 0.8503767106221434
+    },
+    "recall_macro": {
+     "point": 0.828524725668755,
+     "ci_low": 0.8164399663947987,
+     "ci_high": 0.8401148976257746
+    },
+    "f1_weighted": {
+     "point": 0.8486232694312187,
+     "ci_low": 0.8390347150036056,
+     "ci_high": 0.8576700024623743
+    }
+   },
+   "MobileNetV4#2": {
+    "accuracy": {
+     "point": 0.7785696105879358,
+     "ci_low": 0.7681101268723625,
+     "ci_high": 0.7893616135155498
+    },
+    "balanced_accuracy": {
+     "point": 0.7512276059609982,
+     "ci_low": 0.7380063995615572,
+     "ci_high": 0.7655522087756518
+    },
+    "f1_macro": {
+     "point": 0.7537284897254483,
+     "ci_low": 0.7379668406230909,
+     "ci_high": 0.7652654009971978
+    },
+    "precision_macro": {
+     "point": 0.7624892339268784,
+     "ci_low": 0.7486311917843439,
+     "ci_high": 0.775562355437794
+    },
+    "recall_macro": {
+     "point": 0.7512276059609982,
+     "ci_low": 0.7380063995615572,
+     "ci_high": 0.7655522087756518
+    },
+    "f1_weighted": {
+     "point": 0.7777712817574144,
+     "ci_low": 0.7670882367066342,
+     "ci_high": 0.7883235098743238
+    }
+   },
+   "DINOv3#3": {
+    "accuracy": {
+     "point": 0.8222193942479002,
+     "ci_low": 0.8118048034443912,
+     "ci_high": 0.8325883980231981
+    },
+    "balanced_accuracy": {
+     "point": 0.7893242723828029,
+     "ci_low": 0.775615323436928,
+     "ci_high": 0.8021735485412932
+    },
+    "f1_macro": {
+     "point": 0.7926271523718916,
+     "ci_low": 0.7769983853149257,
+     "ci_high": 0.803987441839577
+    },
+    "precision_macro": {
+     "point": 0.8046865781302874,
+     "ci_low": 0.791552731956929,
+     "ci_high": 0.8175271249481458
+    },
+    "recall_macro": {
+     "point": 0.7893242723828029,
+     "ci_low": 0.775615323436928,
+     "ci_high": 0.8021735485412932
+    },
+    "f1_weighted": {
+     "point": 0.8216772962960334,
+     "ci_low": 0.8110133739921552,
+     "ci_high": 0.8321697622903029
+    }
+   }
+  },
+  "differences": {
+   "ResNet50#0 - ConvNeXt#1": {
+    "accuracy": {
+     "point": -0.037923135657928264,
+     "ci_low": -0.04721322104180332,
+     "ci_high": -0.029159035832802518,
+     "p_boot_two_sided": 0.0
+    },
+    "balanced_accuracy": {
+     "point": -0.04170540486809238,
+     "ci_low": -0.052237326981144944,
+     "ci_high": -0.030255263065392866,
+     "p_boot_two_sided": 0.0
+    },
+    "f1_macro": {
+     "point": -0.0439227709106883,
+     "ci_low": -0.055312200695067024,
+     "ci_high": -0.03213470889845832,
+     "p_boot_two_sided": 0.0
+    },
+    "precision_macro": {
+     "point": -0.04470856373640464,
+     "ci_low": -0.057214639017738156,
+     "ci_high": -0.03271097086892184,
+     "p_boot_two_sided": 0.0
+    },
+    "recall_macro": {
+     "point": -0.04170540486809238,
+     "ci_low": -0.052237326981144944,
+     "ci_high": -0.030255263065392866,
+     "p_boot_two_sided": 0.0
+    },
+    "f1_weighted": {
+     "point": -0.039422949235143556,
+     "ci_low": -0.048590920126803494,
+     "ci_high": -0.030448841055493437,
+     "p_boot_two_sided": 0.0
+    }
+   },
+   "ResNet50#0 - MobileNetV4#2": {
+    "accuracy": {
+     "point": 0.032196487655892114,
+     "ci_low": 0.022292213758642397,
+     "ci_high": 0.041024114963786336,
+     "p_boot_two_sided": 0.0
+    },
+    "balanced_accuracy": {
+     "point": 0.03559171483966439,
+     "ci_low": 0.02234889176941764,
+     "ci_high": 0.04766206150498699,
+     "p_boot_two_sided": 0.0
+    },
+    "f1_macro": {
+     "point": 0.03319191640979724,
+     "ci_low": 0.020491330411755083,
+     "ci_high": 0.04587159675752191,
+     "p_boot_two_sided": 0.0
+    },
+    "precision_macro": {
+     "point": 0.03271470678409505,
+     "ci_low": 0.018904273873443064,
+     "ci_high": 0.04761812724766848,
+     "p_boot_two_sided": 0.0
+    },
+    "recall_macro": {
+     "point": 0.03559171483966439,
+     "ci_low": 0.02234889176941764,
+     "ci_high": 0.04766206150498699,
+     "p_boot_two_sided": 0.0
+    },
+    "f1_weighted": {
+     "point": 0.03142903843866074,
+     "ci_low": 0.021255390454272972,
+     "ci_high": 0.04084736675226236,
+     "p_boot_two_sided": 0.0
+    }
+   },
+   "ResNet50#0 - DINOv3#3": {
+    "accuracy": {
+     "point": -0.0114532960040723,
+     "ci_low": -0.021803035865619,
+     "ci_high": -0.0010090440300436572,
+     "p_boot_two_sided": 0.04
+    },
+    "balanced_accuracy": {
+     "point": -0.002504951582140258,
+     "ci_low": -0.015439239492544546,
+     "ci_high": 0.012015684979414427,
+     "p_boot_two_sided": 0.81
+    },
+    "f1_macro": {
+     "point": -0.005706746236646132,
+     "ci_low": -0.01857024198589324,
+     "ci_high": 0.008090296657232852,
+     "p_boot_two_sided": 0.46
+    },
+    "precision_macro": {
+     "point": -0.009482637419313988,
+     "ci_low": -0.02342283077436842,
+     "ci_high": 0.004742002963883451,
+     "p_boot_two_sided": 0.212
+    },
+    "recall_macro": {
+     "point": -0.002504951582140258,
+     "ci_low": -0.015439239492544546,
+     "ci_high": 0.012015684979414427,
+     "p_boot_two_sided": 0.81
+    },
+    "f1_weighted": {
+     "point": -0.012476976099958237,
+     "ci_low": -0.022872296501567035,
+     "ci_high": -0.0018866514789621781,
+     "p_boot_two_sided": 0.02
+    }
+   },
+   "ConvNeXt#1 - MobileNetV4#2": {
+    "accuracy": {
+     "point": 0.07011962331382038,
+     "ci_low": 0.06052012973456291,
+     "ci_high": 0.0795651352506638,
+     "p_boot_two_sided": 0.0
+    },
+    "balanced_accuracy": {
+     "point": 0.07729711970775677,
+     "ci_low": 0.06497410825451523,
+     "ci_high": 0.08968090827734278,
+     "p_boot_two_sided": 0.0
+    },
+    "f1_macro": {
+     "point": 0.07711468732048554,
+     "ci_low": 0.06525562543207084,
+     "ci_high": 0.09028937674916801,
+     "p_boot_two_sided": 0.0
+    },
+    "precision_macro": {
+     "point": 0.07742327052049969,
+     "ci_low": 0.06397904137487705,
+     "ci_high": 0.09071049049679895,
+     "p_boot_two_sided": 0.0
+    },
+    "recall_macro": {
+     "point": 0.07729711970775677,
+     "ci_low": 0.06497410825451523,
+     "ci_high": 0.08968090827734278,
+     "p_boot_two_sided": 0.0
+    },
+    "f1_weighted": {
+     "point": 0.0708519876738043,
+     "ci_low": 0.06114198280555788,
+     "ci_high": 0.08059786228118059,
+     "p_boot_two_sided": 0.0
+    }
+   },
+   "ConvNeXt#1 - DINOv3#3": {
+    "accuracy": {
+     "point": 0.026469839653855964,
+     "ci_low": 0.01735377160842708,
+     "ci_high": 0.035866667355163175,
+     "p_boot_two_sided": 0.0
+    },
+    "balanced_accuracy": {
+     "point": 0.03920045328595212,
+     "ci_low": 0.02656646080567525,
+     "ci_high": 0.05214836948762741,
+     "p_boot_two_sided": 0.0
+    },
+    "f1_macro": {
+     "point": 0.03821602467404217,
+     "ci_low": 0.025733781370658924,
+     "ci_high": 0.05177098058180875,
+     "p_boot_two_sided": 0.0
+    },
+    "precision_macro": {
+     "point": 0.03522592631709065,
+     "ci_low": 0.022650158633950493,
+     "ci_high": 0.04823147323084923,
+     "p_boot_two_sided": 0.0
+    },
+    "recall_macro": {
+     "point": 0.03920045328595212,
+     "ci_low": 0.02656646080567525,
+     "ci_high": 0.05214836948762741,
+     "p_boot_two_sided": 0.0
+    },
+    "f1_weighted": {
+     "point": 0.02694597313518532,
+     "ci_low": 0.017755548897918905,
+     "ci_high": 0.03675681093278057,
+     "p_boot_two_sided": 0.0
+    }
+   },
+   "MobileNetV4#2 - DINOv3#3": {
+    "accuracy": {
+     "point": -0.043649783659964414,
+     "ci_low": -0.053827906285375385,
+     "ci_high": -0.033369954086703096,
+     "p_boot_two_sided": 0.0
+    },
+    "balanced_accuracy": {
+     "point": -0.03809666642180465,
+     "ci_low": -0.05259788642618229,
+     "ci_high": -0.023672373408856102,
+     "p_boot_two_sided": 0.0
+    },
+    "f1_macro": {
+     "point": -0.03889866264644337,
+     "ci_low": -0.05284693413721302,
+     "ci_high": -0.02491529828502766,
+     "p_boot_two_sided": 0.0
+    },
+    "precision_macro": {
+     "point": -0.04219734420340904,
+     "ci_low": -0.05648882450203178,
+     "ci_high": -0.026890129780218024,
+     "p_boot_two_sided": 0.0
+    },
+    "recall_macro": {
+     "point": -0.03809666642180465,
+     "ci_low": -0.05259788642618229,
+     "ci_high": -0.023672373408856102,
+     "p_boot_two_sided": 0.0
+    },
+    "f1_weighted": {
+     "point": -0.043906014538618976,
+     "ci_low": -0.054440450078375995,
+     "ci_high": -0.033471550028302946,
+     "p_boot_two_sided": 0.0
+    }
+   }
+  }
+ },
+ "decision": {
+  "winner": "ConvNeXt",
+  "tied": [
+   "ConvNeXt"
+  ],
+  "trace": [
+   "Maior F1 macro: ConvNeXt (0.8308).",
+   "Nenhum empate tecnico: decisao pelo criterio primario."
+  ]
+ },
+ "minority_classes": [
+  "B21",
+  "KIZILELMA",
+  "KAAN",
+  "TB001",
+  "KJ600",
+  "An225",
+  "An22",
+  "KF21",
+  "Z19",
+  "YF23",
+  "AKINCI",
+  "WZ7",
+  "Ka27",
+  "XB70",
+  "An72",
+  "C390",
+  "Mi28",
+  "An124",
+  "E7"
+ ]
+}

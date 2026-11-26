@@ -1,0 +1,7 @@
+# FASE 2 - ablacao de augmentation: DA1 (geometrico: flip horizontal, rotacao de ate 10 graus, zoom/translacao sem cortar).
+# Arquitetura escolhida na Fase 1 (protocol.selected_model) com o seu learning rate (models.<m>.lr),
+# Cross-Entropy. A referencia DA0 e o proprio treino da arquitetura escolhida na Fase 1.
+extends: ../config.yaml
+experiment_name: fase2_DA1
+use_selected_model: true
+augment_presets: [DA1]

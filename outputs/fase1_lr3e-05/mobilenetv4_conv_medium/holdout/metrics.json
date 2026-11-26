@@ -1,0 +1,135 @@
+{
+ "metrics": {
+  "n_samples": 7858,
+  "accuracy": 0.7083227284296258,
+  "balanced_accuracy": 0.6655913288948803,
+  "precision_macro": 0.6869468143508916,
+  "recall_macro": 0.6655913288948803,
+  "f1_macro": 0.6697101476409262,
+  "precision_micro": 0.7083227284296258,
+  "recall_micro": 0.7083227284296258,
+  "f1_micro": 0.7083227284296258,
+  "precision_weighted": 0.7124695870066448,
+  "recall_weighted": 0.7083227284296258,
+  "f1_weighted": 0.7058944647782149,
+  "top5_accuracy": 0.8794858742682616,
+  "n_classes_present": 77,
+  "roc_auc_ovr_macro": 0.980749189056186,
+  "average_precision_macro": 0.7399342111580443,
+  "average_precision_micro": 0.7842892843937866,
+  "roc_auc_ovr_micro": 0.9835923708811131,
+  "log_loss": 1.4060961391938864
+ },
+ "error_analysis_summary": {
+  "militar_previsto_como_comercial": {
+   "count": 10,
+   "of_military": 6877,
+   "rate": 0.0014541224371092047
+  },
+  "comercial_previsto_como_militar": {
+   "count": 2,
+   "of_commercial": 981,
+   "rate": 0.0020387359836901123
+  },
+  "militar_confundido_com_outro_militar": {
+   "count": 2280,
+   "of_military": 6877,
+   "rate": 0.33153991566089863
+  },
+  "total_errors": 2292,
+  "error_breakdown_pct": {
+   "militar->comercial": 0.4363001745200698,
+   "comercial->militar": 0.08726003490401396,
+   "militar->outro militar": 99.47643979057591
+  }
+ },
+ "notes": {
+  "roc_auc/average_precision": "one-vs-rest por classe a partir das probabilidades softmax; classe sem exemplos positivos no conjunto -> NaN (nao aplicavel); macro = media das classes aplicaveis",
+  "micro": "em classificacao multiclasse de rotulo unico, precisao/recall/F1 micro = acuracia",
+  "balanced_accuracy": "media do recall por classe"
+ },
+ "timing": {
+  "val_pass_seconds_incl_io": 6.545556299999589,
+  "val_ms_per_image_incl_io": 0.8327679770991844,
+  "train_seconds_total": 6250.221864900013,
+  "epochs_run": 46,
+  "best_epoch": 36,
+  "stopped_early": true,
+  "lr_at_stop_over_max": 0.02618904279568042,
+  "forward_ms_per_image_bs1": 6.960650000110036,
+  "forward_ms_per_image_bs64": 0.5710955468771317,
+  "latency_note": "medida rapida (forward puro, tensores aleatorios); a medicao do protocolo (P50/P95, pipeline completo, CPU e GPU) e feita pelo comando benchmark",
+  "test_pass_seconds_incl_io": 31.00573740003165
+ },
+ "model_info": {
+  "source": "timm.create_model('mobilenetv4_conv_medium.e500_r224_in1k', pretrained=True, num_classes=77, {'drop_path_rate': 0.1})",
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ],
+  "pretraining": "e500_r224_in1k / timm/mobilenetv4_conv_medium.e500_r224_in1k",
+  "params_total": 8533149,
+  "params_trainable": 8533149,
+  "state_dict_mb": 32.81100082397461
+ },
+ "memory": {
+  "peak_gpu_memory_train_mb": 3258.087890625,
+  "process_rss_mb": 5335.20703125,
+  "best_checkpoint_mb": 32.97317409515381
+ },
+ "run": {
+  "model": "mobilenetv4_conv_medium",
+  "label": "MobileNetV4-Conv-Medium",
+  "run_id": "holdout",
+  "seed": 42,
+  "n_train": 36663,
+  "n_val": 7860,
+  "n_test": 7858,
+  "quick_mode": false,
+  "config_hash": "77b30d6ae0eb0580",
+  "test_policy": "sealed"
+ },
+ "checkpoint_card": {
+  "timm_name": "mobilenetv4_conv_medium.e500_r224_in1k",
+  "pretrained": true,
+  "architecture": "mobilenetv4_conv_medium",
+  "tag": "e500_r224_in1k",
+  "hf_hub_id": "timm/mobilenetv4_conv_medium.e500_r224_in1k",
+  "license": "apache-2.0",
+  "input_size": [
+   3,
+   224,
+   224
+  ],
+  "test_input_size": [
+   3,
+   256,
+   256
+  ],
+  "crop_pct": 0.95,
+  "interpolation": "bicubic",
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ],
+  "num_classes_original": 1000,
+  "global_pool": null,
+  "drop_path_rate": 0.1,
+  "weights_file": "C:\\Users\\ConveX\\.cache\\huggingface\\hub\\models--timm--mobilenetv4_conv_medium.e500_r224_in1k\\snapshots\\02a09fbfb82b289e871ba8255f9da58c056fb13b\\model.safetensors",
+  "weights_sha256": "10f9f8057d574f71d22c52d31cadab8af0bc325841fd93939c86d45d20998cad",
+  "weights_bytes": 39179184,
+  "hf_revision": "02a09fbfb82b289e871ba8255f9da58c056fb13b"
+ }
+}

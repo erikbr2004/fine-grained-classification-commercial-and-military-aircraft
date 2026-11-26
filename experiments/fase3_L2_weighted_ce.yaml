@@ -1,0 +1,7 @@
+# FASE 3 - L2: Weighted Cross-Entropy (DA0, amostragem natural).
+# Pesos w_c proporcionais a 1/n_c, com n_c contado SO no treino, normalizados para media 1 sobre as
+# amostras de treino (gravados em class_weights.csv). L1 (Cross-Entropy) e o treino da Fase 1.
+extends: ../config.yaml
+experiment_name: fase3_L2_weighted_ce
+use_selected_model: true
+loss: {type: weighted_ce}

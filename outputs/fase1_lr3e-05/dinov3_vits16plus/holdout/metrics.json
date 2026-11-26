@@ -1,0 +1,131 @@
+{
+ "metrics": {
+  "n_samples": 7858,
+  "accuracy": 0.7304657673708322,
+  "balanced_accuracy": 0.6813556741783419,
+  "precision_macro": 0.7053797798457275,
+  "recall_macro": 0.6813556741783419,
+  "f1_macro": 0.6850455381687989,
+  "precision_micro": 0.7304657673708322,
+  "recall_micro": 0.7304657673708322,
+  "f1_micro": 0.7304657673708322,
+  "precision_weighted": 0.7395772312415346,
+  "recall_weighted": 0.7304657673708322,
+  "f1_weighted": 0.7296424193890492,
+  "top5_accuracy": 0.9109188088572155,
+  "n_classes_present": 77,
+  "roc_auc_ovr_macro": 0.9820129173751565,
+  "average_precision_macro": 0.7451825230000804,
+  "average_precision_micro": 0.804689016258718,
+  "roc_auc_ovr_micro": 0.9848552981608532,
+  "log_loss": 1.1910499040308569
+ },
+ "error_analysis_summary": {
+  "militar_previsto_como_comercial": {
+   "count": 8,
+   "of_military": 6877,
+   "rate": 0.0011632979496873637
+  },
+  "comercial_previsto_como_militar": {
+   "count": 4,
+   "of_commercial": 981,
+   "rate": 0.004077471967380225
+  },
+  "militar_confundido_com_outro_militar": {
+   "count": 2106,
+   "of_military": 6877,
+   "rate": 0.30623818525519847
+  },
+  "total_errors": 2118,
+  "error_breakdown_pct": {
+   "militar->comercial": 0.3777148253068933,
+   "comercial->militar": 0.18885741265344666,
+   "militar->outro militar": 99.43342776203966
+  }
+ },
+ "notes": {
+  "roc_auc/average_precision": "one-vs-rest por classe a partir das probabilidades softmax; classe sem exemplos positivos no conjunto -> NaN (nao aplicavel); macro = media das classes aplicaveis",
+  "micro": "em classificacao multiclasse de rotulo unico, precisao/recall/F1 micro = acuracia",
+  "balanced_accuracy": "media do recall por classe"
+ },
+ "timing": {
+  "val_pass_seconds_incl_io": 5.930392499998561,
+  "val_ms_per_image_incl_io": 0.7545028625952368,
+  "train_seconds_total": 2915.2109791999974,
+  "epochs_run": 50,
+  "best_epoch": 43,
+  "stopped_early": false,
+  "lr_at_stop_over_max": 0.01,
+  "forward_ms_per_image_bs1": 7.276679999631597,
+  "forward_ms_per_image_bs64": 0.45468781249837775,
+  "latency_note": "medida rapida (forward puro, tensores aleatorios); a medicao do protocolo (P50/P95, pipeline completo, CPU e GPU) e feita pelo comando benchmark",
+  "test_pass_seconds_incl_io": 24.685471799981315
+ },
+ "model_info": {
+  "source": "timm.create_model('vit_small_plus_patch16_dinov3.lvd1689m', pretrained=True, num_classes=77, {'drop_path_rate': 0.1, 'global_pool': 'token'})",
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ],
+  "pretraining": "lvd1689m / timm/vit_small_plus_patch16_dinov3.lvd1689m",
+  "params_total": 28712909,
+  "params_trainable": 28712909,
+  "state_dict_mb": 109.53105545043945
+ },
+ "memory": {
+  "peak_gpu_memory_train_mb": 8217.35498046875,
+  "process_rss_mb": 5475.046875,
+  "best_checkpoint_mb": 109.59717464447021
+ },
+ "run": {
+  "model": "dinov3_vits16plus",
+  "label": "DINOv3 ViT-S+/16",
+  "run_id": "holdout",
+  "seed": 42,
+  "n_train": 36663,
+  "n_val": 7860,
+  "n_test": 7858,
+  "quick_mode": false,
+  "config_hash": "098d2048b775fe66",
+  "test_policy": "sealed"
+ },
+ "checkpoint_card": {
+  "timm_name": "vit_small_plus_patch16_dinov3.lvd1689m",
+  "pretrained": true,
+  "architecture": "vit_small_plus_patch16_dinov3",
+  "tag": "lvd1689m",
+  "hf_hub_id": "timm/vit_small_plus_patch16_dinov3.lvd1689m",
+  "license": "dinov3-license",
+  "input_size": [
+   3,
+   256,
+   256
+  ],
+  "test_input_size": null,
+  "crop_pct": 1.0,
+  "interpolation": "bicubic",
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ],
+  "num_classes_original": 0,
+  "global_pool": "token",
+  "drop_path_rate": 0.1,
+  "weights_file": "C:\\Users\\ConveX\\.cache\\huggingface\\hub\\models--timm--vit_small_plus_patch16_dinov3.lvd1689m\\snapshots\\c35074f0e1a65242948168c9358ce26705c4deb2\\model.safetensors",
+  "weights_sha256": "423e7b4b1103de4100a5c19a436cc00f1a994d82835ed51623b209ccfd1e9615",
+  "weights_bytes": 114750056,
+  "hf_revision": "c35074f0e1a65242948168c9358ce26705c4deb2"
+ }
+}

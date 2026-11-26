@@ -1,0 +1,58 @@
+12:39:20 INFO aircmp.runner: [convnext_tiny holdout] treino=36663 val=7860 teste=7858 | device=cuda | lr=0.0003 | perda=ce | presets=['DA1', 'DA3'] | teste OCULTO
+12:39:21 WARNING huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12:42:12 INFO aircmp.train: ep 1/50  train_loss=3.1161 acc=0.2874 | val_loss=1.8284 acc=0.5286 macroF1=0.3853 bal=0.4035 | 170s  *
+12:44:25 INFO aircmp.train: ep 2/50  train_loss=0.9971 acc=0.7485 | val_loss=0.9318 acc=0.7434 macroF1=0.6949 bal=0.7013 | 133s  *
+12:46:42 INFO aircmp.train: ep 3/50  train_loss=0.4483 acc=0.8856 | val_loss=0.7610 acc=0.7910 macroF1=0.7585 bal=0.7715 | 137s  *
+12:49:10 INFO aircmp.train: ep 4/50  train_loss=0.2728 acc=0.9295 | val_loss=0.7061 acc=0.8104 macroF1=0.7786 bal=0.7853 | 147s  *
+12:51:21 INFO aircmp.train: ep 5/50  train_loss=0.1997 acc=0.9478 | val_loss=0.7199 acc=0.8085 macroF1=0.7827 bal=0.7964 | 131s  *
+12:53:33 INFO aircmp.train: ep 6/50  train_loss=0.1618 acc=0.9579 | val_loss=0.7301 acc=0.8136 macroF1=0.7890 bal=0.8021 | 131s  *
+12:56:06 INFO aircmp.train: ep 7/50  train_loss=0.1469 acc=0.9618 | val_loss=0.6980 acc=0.8239 macroF1=0.7977 bal=0.8111 | 153s  *
+12:58:38 WARNING aircmp.train: Epoca 8: 1 passo(s) descartado(s) pelo GradScaler (gradiente nao finito)
+12:58:38 INFO aircmp.train: ep 8/50  train_loss=0.1240 acc=0.9665 | val_loss=0.6711 acc=0.8360 macroF1=0.8161 bal=0.8229 | 152s  *
+13:01:10 INFO aircmp.train: ep 9/50  train_loss=0.1136 acc=0.9697 | val_loss=0.6767 acc=0.8323 macroF1=0.8135 bal=0.8193 | 152s
+13:03:42 INFO aircmp.train: ep 10/50  train_loss=0.1080 acc=0.9703 | val_loss=0.6765 acc=0.8384 macroF1=0.8199 bal=0.8210 | 151s  *
+13:06:13 INFO aircmp.train: ep 11/50  train_loss=0.0988 acc=0.9725 | val_loss=0.6804 acc=0.8344 macroF1=0.8127 bal=0.8228 | 151s
+13:08:46 INFO aircmp.train: ep 12/50  train_loss=0.0957 acc=0.9739 | val_loss=0.7103 acc=0.8294 macroF1=0.8062 bal=0.8173 | 153s
+13:11:02 INFO aircmp.train: ep 13/50  train_loss=0.0929 acc=0.9744 | val_loss=0.6816 acc=0.8393 macroF1=0.8232 bal=0.8243 | 135s  *
+13:13:13 INFO aircmp.train: ep 14/50  train_loss=0.0842 acc=0.9772 | val_loss=0.7037 acc=0.8383 macroF1=0.8156 bal=0.8228 | 131s
+13:15:23 INFO aircmp.train: ep 15/50  train_loss=0.0794 acc=0.9785 | val_loss=0.6916 acc=0.8419 macroF1=0.8226 bal=0.8270 | 131s
+13:17:34 WARNING aircmp.train: Epoca 16: 1 passo(s) descartado(s) pelo GradScaler (gradiente nao finito)
+13:17:34 INFO aircmp.train: ep 16/50  train_loss=0.0745 acc=0.9796 | val_loss=0.6658 acc=0.8478 macroF1=0.8285 bal=0.8284 | 131s  *
+13:19:45 INFO aircmp.train: ep 17/50  train_loss=0.0718 acc=0.9807 | val_loss=0.6830 acc=0.8435 macroF1=0.8210 bal=0.8255 | 131s
+13:22:03 INFO aircmp.train: ep 18/50  train_loss=0.0722 acc=0.9798 | val_loss=0.6905 acc=0.8377 macroF1=0.8182 bal=0.8178 | 137s
+13:24:24 INFO aircmp.train: ep 19/50  train_loss=0.0658 acc=0.9823 | val_loss=0.6545 acc=0.8489 macroF1=0.8263 bal=0.8303 | 141s
+13:26:36 INFO aircmp.train: ep 20/50  train_loss=0.0605 acc=0.9833 | val_loss=0.6553 acc=0.8476 macroF1=0.8256 bal=0.8315 | 132s
+13:28:48 INFO aircmp.train: ep 21/50  train_loss=0.0632 acc=0.9824 | val_loss=0.6895 acc=0.8475 macroF1=0.8309 bal=0.8282 | 132s  *
+13:31:01 INFO aircmp.train: ep 22/50  train_loss=0.0602 acc=0.9833 | val_loss=0.6513 acc=0.8500 macroF1=0.8297 bal=0.8359 | 133s
+13:33:18 INFO aircmp.train: ep 23/50  train_loss=0.0532 acc=0.9856 | val_loss=0.6814 acc=0.8513 macroF1=0.8370 bal=0.8390 | 136s  *
+13:35:32 WARNING aircmp.train: Epoca 24: 1 passo(s) descartado(s) pelo GradScaler (gradiente nao finito)
+13:35:32 INFO aircmp.train: ep 24/50  train_loss=0.0550 acc=0.9854 | val_loss=0.6503 acc=0.8532 macroF1=0.8328 bal=0.8355 | 134s
+13:37:47 INFO aircmp.train: ep 25/50  train_loss=0.0520 acc=0.9854 | val_loss=0.6771 acc=0.8510 macroF1=0.8277 bal=0.8312 | 134s
+13:39:57 INFO aircmp.train: ep 26/50  train_loss=0.0432 acc=0.9884 | val_loss=0.6433 acc=0.8599 macroF1=0.8435 bal=0.8467 | 130s  *
+13:42:07 INFO aircmp.train: ep 27/50  train_loss=0.0425 acc=0.9889 | val_loss=0.6287 acc=0.8578 macroF1=0.8387 bal=0.8422 | 130s
+13:44:24 INFO aircmp.train: ep 28/50  train_loss=0.0464 acc=0.9876 | val_loss=0.6252 acc=0.8578 macroF1=0.8366 bal=0.8439 | 136s
+13:46:46 INFO aircmp.train: ep 29/50  train_loss=0.0375 acc=0.9901 | val_loss=0.6211 acc=0.8615 macroF1=0.8402 bal=0.8468 | 142s
+13:49:09 INFO aircmp.train: ep 30/50  train_loss=0.0378 acc=0.9897 | val_loss=0.5997 acc=0.8584 macroF1=0.8365 bal=0.8499 | 142s
+13:51:32 INFO aircmp.train: ep 31/50  train_loss=0.0407 acc=0.9894 | val_loss=0.5901 acc=0.8674 macroF1=0.8483 bal=0.8542 | 143s  *
+13:53:54 INFO aircmp.train: ep 32/50  train_loss=0.0362 acc=0.9904 | val_loss=0.6200 acc=0.8627 macroF1=0.8429 bal=0.8483 | 142s
+13:56:16 INFO aircmp.train: ep 33/50  train_loss=0.0313 acc=0.9914 | val_loss=0.6091 acc=0.8672 macroF1=0.8480 bal=0.8532 | 142s
+13:58:36 INFO aircmp.train: ep 34/50  train_loss=0.0335 acc=0.9905 | val_loss=0.5881 acc=0.8687 macroF1=0.8550 bal=0.8551 | 140s  *
+14:01:07 INFO aircmp.train: ep 35/50  train_loss=0.0326 acc=0.9913 | val_loss=0.6254 acc=0.8645 macroF1=0.8490 bal=0.8499 | 151s
+14:03:32 WARNING aircmp.train: Epoca 36: 1 passo(s) descartado(s) pelo GradScaler (gradiente nao finito)
+14:03:32 INFO aircmp.train: ep 36/50  train_loss=0.0294 acc=0.9920 | val_loss=0.6092 acc=0.8696 macroF1=0.8531 bal=0.8571 | 144s
+14:05:51 INFO aircmp.train: ep 37/50  train_loss=0.0305 acc=0.9918 | val_loss=0.5942 acc=0.8686 macroF1=0.8547 bal=0.8525 | 138s
+14:08:14 INFO aircmp.train: ep 38/50  train_loss=0.0290 acc=0.9920 | val_loss=0.5770 acc=0.8728 macroF1=0.8532 bal=0.8570 | 143s
+14:10:36 INFO aircmp.train: ep 39/50  train_loss=0.0283 acc=0.9928 | val_loss=0.5739 acc=0.8723 macroF1=0.8549 bal=0.8566 | 142s
+14:12:58 INFO aircmp.train: ep 40/50  train_loss=0.0255 acc=0.9931 | val_loss=0.5741 acc=0.8711 macroF1=0.8521 bal=0.8564 | 142s
+14:15:20 INFO aircmp.train: ep 41/50  train_loss=0.0239 acc=0.9936 | val_loss=0.5576 acc=0.8761 macroF1=0.8613 bal=0.8617 | 142s  *
+14:17:42 INFO aircmp.train: ep 42/50  train_loss=0.0244 acc=0.9930 | val_loss=0.5588 acc=0.8796 macroF1=0.8644 bal=0.8685 | 142s  *
+14:20:04 INFO aircmp.train: ep 43/50  train_loss=0.0231 acc=0.9935 | val_loss=0.5649 acc=0.8748 macroF1=0.8589 bal=0.8620 | 141s
+14:22:26 INFO aircmp.train: ep 44/50  train_loss=0.0244 acc=0.9935 | val_loss=0.5555 acc=0.8770 macroF1=0.8624 bal=0.8615 | 141s
+14:24:48 INFO aircmp.train: ep 45/50  train_loss=0.0217 acc=0.9943 | val_loss=0.5628 acc=0.8765 macroF1=0.8607 bal=0.8626 | 142s
+14:27:10 INFO aircmp.train: ep 46/50  train_loss=0.0231 acc=0.9939 | val_loss=0.5556 acc=0.8777 macroF1=0.8631 bal=0.8648 | 142s
+14:29:33 INFO aircmp.train: ep 47/50  train_loss=0.0210 acc=0.9942 | val_loss=0.5528 acc=0.8774 macroF1=0.8621 bal=0.8646 | 142s
+14:31:56 INFO aircmp.train: ep 48/50  train_loss=0.0218 acc=0.9941 | val_loss=0.5514 acc=0.8776 macroF1=0.8617 bal=0.8654 | 143s
+14:34:19 INFO aircmp.train: ep 49/50  train_loss=0.0201 acc=0.9946 | val_loss=0.5525 acc=0.8777 macroF1=0.8608 bal=0.8642 | 143s
+14:36:42 WARNING aircmp.train: Epoca 50: 1 passo(s) descartado(s) pelo GradScaler (gradiente nao finito)
+14:36:42 INFO aircmp.train: ep 50/50  train_loss=0.0202 acc=0.9946 | val_loss=0.5534 acc=0.8784 macroF1=0.8617 bal=0.8648 | 142s
+14:37:01 INFO aircmp.runner: [convnext_tiny holdout] VALIDACAO macroF1=0.8644 acc=0.8796 bal_acc=0.8685 (teste oculto)

@@ -1,0 +1,51 @@
+{
+ "metrics": {
+  "n_samples": 7860,
+  "accuracy": 0.8213740458015267,
+  "balanced_accuracy": 0.7981022125412145,
+  "precision_macro": 0.8041916468803396,
+  "recall_macro": 0.7981022125412145,
+  "f1_macro": 0.796888957040963,
+  "precision_micro": 0.8213740458015267,
+  "recall_micro": 0.8213740458015267,
+  "f1_micro": 0.8213740458015267,
+  "precision_weighted": 0.825389807540671,
+  "recall_weighted": 0.8213740458015267,
+  "f1_weighted": 0.8206751373617346,
+  "top5_accuracy": 0.934732824427481,
+  "n_classes_present": 77,
+  "roc_auc_ovr_macro": 0.9934957372640251,
+  "average_precision_macro": 0.8711501926703527,
+  "average_precision_micro": 0.8938398071084372,
+  "roc_auc_ovr_micro": 0.9943279950441825,
+  "log_loss": 1.0459145394889506
+ },
+ "error_analysis_summary": {
+  "militar_previsto_como_comercial": {
+   "count": 11,
+   "of_military": 6879,
+   "rate": 0.0015990696322139846
+  },
+  "comercial_previsto_como_militar": {
+   "count": 6,
+   "of_commercial": 981,
+   "rate": 0.0061162079510703364
+  },
+  "militar_confundido_com_outro_militar": {
+   "count": 1387,
+   "of_military": 6879,
+   "rate": 0.20162814362552697
+  },
+  "total_errors": 1404,
+  "error_breakdown_pct": {
+   "militar->comercial": 0.7834757834757835,
+   "comercial->militar": 0.42735042735042733,
+   "militar->outro militar": 98.78917378917379
+  }
+ },
+ "notes": {
+  "roc_auc/average_precision": "one-vs-rest por classe a partir das probabilidades softmax; classe sem exemplos positivos no conjunto -> NaN (nao aplicavel); macro = media das classes aplicaveis",
+  "micro": "em classificacao multiclasse de rotulo unico, precisao/recall/F1 micro = acuracia",
+  "balanced_accuracy": "media do recall por classe"
+ }
+}

@@ -1,0 +1,12 @@
+# FASE 2 (emenda de 11/11/2026) - DA6 refeito depois da troca do DA4 (Random Erasing do timm) e do DA5 (GBGM).
+# Regra pre-registrada (a mesma do fase2_DA6.yaml): a melhor entre DA1 e DA2 e a melhor entre DA3-DA5, cada uma so
+# se superar o DA0 com IC 95% da diferenca acima de zero. Aplicada em outputs/comparacoes/fase2_emenda:
+#   - DA1/DA2: so o DA1 supera o DA0 (+0,0139 [+0,0027; +0,0240]) -> DA1;
+#   - DA3-DA5: DA3 (+0,0180 [+0,0074; +0,0280]) e DA4 (+0,0206 [+0,0098; +0,0313]) superam o DA0 e empatam entre si
+#     (DA3 - DA4 = -0,0025 [-0,0119; +0,0067]); desempate pela acuracia balanceada: DA4 0,8550 x DA3 0,8517 -> DA4.
+#     O DA5 (GBGM) nao supera o DA0 (-0,0200 [-0,0313; -0,0099]).
+# O DA6 do 1o congelamento ([DA1, DA3], experimento fase2_DA6) fica so como registro e nao e candidato na emenda.
+extends: ../config.yaml
+experiment_name: fase2_DA6_emenda
+use_selected_model: true
+augment_presets: [DA1, DA4]

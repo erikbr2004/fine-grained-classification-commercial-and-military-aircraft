@@ -1,0 +1,56 @@
+{
+ "libraries": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "torch": "2.9.1+rocm7.2.1",
+  "torchvision": "0.24.1+rocm7.2.1",
+  "timm": "1.0.30",
+  "ultralytics": "8.4.174",
+  "sklearn": "1.9.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.6",
+  "PIL": "12.3.0",
+  "matplotlib": "3.11.2",
+  "scipy": "1.18.1",
+  "yaml": "6.0.3",
+  "torch_hip": "7.2.53211-158bd99533",
+  "torch_cuda": null,
+  "gpu_available": true,
+  "gpu_name": "AMD Radeon RX 9070 XT",
+  "gpu_total_memory_gb": 15.92
+ },
+ "hardware": {
+  "os": "Windows-11-10.0.26200-SP0",
+  "os_version": "10.0.26200",
+  "python": "3.12.10",
+  "cpu": "AMD Ryzen 7 9850X3D 8-Core Processor",
+  "cpu_cores_physical": 8,
+  "cpu_cores_logical": 16,
+  "ram_total_gb": 61.61,
+  "torch": "2.9.1+rocm7.2.1",
+  "torch_hip": "7.2.53211-158bd99533",
+  "torch_cuda": null,
+  "torch_threads": 1,
+  "video_controllers": [
+   {
+    "Name": "Adaptador de V¡deo B sico da Microsoft",
+    "DriverVersion": "10.0.26100.1",
+    "DriverDate": "/Date(1150848000000)/"
+   },
+   {
+    "Name": "AMD Radeon RX 9070 XT",
+    "DriverVersion": "32.0.32015.7029",
+    "DriverDate": "/Date(1792281600000)/"
+   }
+  ],
+  "gpu": "AMD Radeon RX 9070 XT",
+  "gpu_vram_gb": 15.92
+ },
+ "code": {
+  "source_sha256": "1c617b34cc084a47",
+  "n_files": 44,
+  "git_commit": null,
+  "git_dirty": null
+ }
+}

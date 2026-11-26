@@ -1,0 +1,34 @@
+{
+ "mode": "holdout",
+ "ratios": {
+  "train": 0.7,
+  "val": 0.15,
+  "test": 0.15
+ },
+ "seed": 42,
+ "signature": "6ef92851",
+ "fingerprint": "9499ca873d71c214",
+ "method": "guloso com metas por classe: grupos indivisiveis do maior para o menor (empates em ordem aleatoria com semente fixa); cada grupo vai para a particao que minimiza a soma, sobre as classes do grupo, do erro quadratico relativo entre a contagem e a meta (proporcao x total da classe)",
+ "duplicates_cfg": {
+  "hash_algorithm": "sha256",
+  "conflict_policy": "exclude",
+  "same_label_policy": "keep_all",
+  "source_photo_grouping": {
+   "enabled": true,
+   "regex": "^(?P<source>[0-9a-f]{32})_\\d+$"
+  },
+  "near_duplicates": {
+   "enabled": true,
+   "hash_size": 8,
+   "max_hamming": 4,
+   "action": "group"
+  }
+ },
+ "n_files_ok": 52381,
+ "n_files_excluded": 0,
+ "n_per_split": {
+  "train": 36663,
+  "val": 7860,
+  "test": 7858
+ }
+}

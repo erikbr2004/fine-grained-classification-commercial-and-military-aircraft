@@ -1,0 +1,131 @@
+{
+ "metrics": {
+  "n_samples": 7858,
+  "accuracy": 0.8259099007381013,
+  "balanced_accuracy": 0.7993660242799815,
+  "precision_macro": 0.8142779643709526,
+  "recall_macro": 0.7993660242799815,
+  "f1_macro": 0.8025909677566585,
+  "precision_micro": 0.8259099007381013,
+  "recall_micro": 0.8259099007381013,
+  "f1_micro": 0.8259099007381013,
+  "precision_weighted": 0.8287178353724083,
+  "recall_weighted": 0.8259099007381013,
+  "f1_weighted": 0.8247772424460643,
+  "top5_accuracy": 0.9434970730465767,
+  "n_classes_present": 77,
+  "roc_auc_ovr_macro": 0.9931341515551447,
+  "average_precision_macro": 0.8710526919489995,
+  "average_precision_micro": 0.8990086326940582,
+  "roc_auc_ovr_micro": 0.9945518416334486,
+  "log_loss": 0.9526322674865247
+ },
+ "error_analysis_summary": {
+  "militar_previsto_como_comercial": {
+   "count": 6,
+   "of_military": 6877,
+   "rate": 0.0008724734622655228
+  },
+  "comercial_previsto_como_militar": {
+   "count": 2,
+   "of_commercial": 981,
+   "rate": 0.0020387359836901123
+  },
+  "militar_confundido_com_outro_militar": {
+   "count": 1360,
+   "of_military": 6877,
+   "rate": 0.19776065144685182
+  },
+  "total_errors": 1368,
+  "error_breakdown_pct": {
+   "militar->comercial": 0.43859649122807015,
+   "comercial->militar": 0.14619883040935672,
+   "militar->outro militar": 99.41520467836257
+  }
+ },
+ "notes": {
+  "roc_auc/average_precision": "one-vs-rest por classe a partir das probabilidades softmax; classe sem exemplos positivos no conjunto -> NaN (nao aplicavel); macro = media das classes aplicaveis",
+  "micro": "em classificacao multiclasse de rotulo unico, precisao/recall/F1 micro = acuracia",
+  "balanced_accuracy": "media do recall por classe"
+ },
+ "timing": {
+  "val_pass_seconds_incl_io": 7.981154899985995,
+  "val_ms_per_image_incl_io": 1.0154141094129765,
+  "train_seconds_total": 3090.802423499903,
+  "epochs_run": 50,
+  "best_epoch": 50,
+  "stopped_early": false,
+  "lr_at_stop_over_max": 0.01,
+  "forward_ms_per_image_bs1": 8.988975000102073,
+  "forward_ms_per_image_bs64": 0.7938697656300064,
+  "latency_note": "medida rapida (forward puro, tensores aleatorios); a medicao do protocolo (P50/P95, pipeline completo, CPU e GPU) e feita pelo comando benchmark",
+  "test_pass_seconds_incl_io": 24.730601299961563
+ },
+ "model_info": {
+  "source": "timm.create_model('vit_small_plus_patch16_dinov3.lvd1689m', pretrained=True, num_classes=77, {'drop_path_rate': 0.1, 'global_pool': 'token'})",
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ],
+  "pretraining": "lvd1689m / timm/vit_small_plus_patch16_dinov3.lvd1689m",
+  "params_total": 28712909,
+  "params_trainable": 28712909,
+  "state_dict_mb": 109.53105545043945
+ },
+ "memory": {
+  "peak_gpu_memory_train_mb": 8283.6337890625,
+  "process_rss_mb": 2737.01171875,
+  "best_checkpoint_mb": 109.59717464447021
+ },
+ "run": {
+  "model": "dinov3_vits16plus",
+  "label": "DINOv3 ViT-S+/16",
+  "run_id": "holdout",
+  "seed": 42,
+  "n_train": 36663,
+  "n_val": 7860,
+  "n_test": 7858,
+  "quick_mode": false,
+  "config_hash": "77cfd3ae25b4fee2",
+  "test_policy": "sealed"
+ },
+ "checkpoint_card": {
+  "timm_name": "vit_small_plus_patch16_dinov3.lvd1689m",
+  "pretrained": true,
+  "architecture": "vit_small_plus_patch16_dinov3",
+  "tag": "lvd1689m",
+  "hf_hub_id": "timm/vit_small_plus_patch16_dinov3.lvd1689m",
+  "license": "dinov3-license",
+  "input_size": [
+   3,
+   256,
+   256
+  ],
+  "test_input_size": null,
+  "crop_pct": 1.0,
+  "interpolation": "bicubic",
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ],
+  "num_classes_original": 0,
+  "global_pool": "token",
+  "drop_path_rate": 0.1,
+  "weights_file": "C:\\Users\\ConveX\\.cache\\huggingface\\hub\\models--timm--vit_small_plus_patch16_dinov3.lvd1689m\\snapshots\\c35074f0e1a65242948168c9358ce26705c4deb2\\model.safetensors",
+  "weights_sha256": "423e7b4b1103de4100a5c19a436cc00f1a994d82835ed51623b209ccfd1e9615",
+  "weights_bytes": 114750056,
+  "hf_revision": "c35074f0e1a65242948168c9358ce26705c4deb2"
+ }
+}

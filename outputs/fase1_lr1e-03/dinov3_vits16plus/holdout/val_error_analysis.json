@@ -1,0 +1,219 @@
+{
+ "militar_previsto_como_comercial": {
+  "count": 16,
+  "of_military": 6879,
+  "rate": 0.002325919465038523
+ },
+ "comercial_previsto_como_militar": {
+  "count": 5,
+  "of_commercial": 981,
+  "rate": 0.0050968399592252805
+ },
+ "militar_confundido_com_outro_militar": {
+  "count": 1944,
+  "of_military": 6879,
+  "rate": 0.28259921500218055
+ },
+ "total_errors": 1965,
+ "error_breakdown_pct": {
+  "militar->comercial": 0.8142493638676844,
+  "comercial->militar": 0.2544529262086514,
+  "militar->outro militar": 98.93129770992367
+ },
+ "military_to_commercial_by_class": [
+  {
+   "class": "An22",
+   "support": 32,
+   "pred_comercial": 3,
+   "rate": 0.09375
+  },
+  {
+   "class": "E7",
+   "support": 49,
+   "pred_comercial": 2,
+   "rate": 0.04081632653061224
+  },
+  {
+   "class": "KJ600",
+   "support": 31,
+   "pred_comercial": 2,
+   "rate": 0.06451612903225806
+  },
+  {
+   "class": "Mig29",
+   "support": 75,
+   "pred_comercial": 2,
+   "rate": 0.02666666666666667
+  },
+  {
+   "class": "Su24",
+   "support": 95,
+   "pred_comercial": 2,
+   "rate": 0.021052631578947368
+  },
+  {
+   "class": "Tu22M",
+   "support": 87,
+   "pred_comercial": 2,
+   "rate": 0.022988505747126436
+  },
+  {
+   "class": "Ka27",
+   "support": 40,
+   "pred_comercial": 1,
+   "rate": 0.025
+  },
+  {
+   "class": "TB001",
+   "support": 31,
+   "pred_comercial": 1,
+   "rate": 0.03225806451612903
+  },
+  {
+   "class": "WZ7",
+   "support": 39,
+   "pred_comercial": 1,
+   "rate": 0.02564102564102564
+  },
+  {
+   "class": "A10",
+   "support": 134,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "A400M",
+   "support": 96,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "AG600",
+   "support": 57,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "AH64",
+   "support": 100,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "AKINCI",
+   "support": 38,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "An124",
+   "support": 49,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "An225",
+   "support": 32,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "An72",
+   "support": 45,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "AV8B",
+   "support": 85,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "B1",
+   "support": 114,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "B2",
+   "support": 102,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "B21",
+   "support": 25,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "B52",
+   "support": 111,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "Be200",
+   "support": 61,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "C130",
+   "support": 254,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "C17",
+   "support": 128,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "C2",
+   "support": 140,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "C390",
+   "support": 46,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "C5",
+   "support": 75,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "CH47",
+   "support": 72,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "CL415",
+   "support": 76,
+   "pred_comercial": 0,
+   "rate": 0.0
+  }
+ ],
+ "commercial_predicted_as": [
+  {
+   "class": "AKINCI",
+   "count": 2
+  },
+  {
+   "class": "Be200",
+   "count": 2
+  },
+  {
+   "class": "An22",
+   "count": 1
+  }
+ ]
+}

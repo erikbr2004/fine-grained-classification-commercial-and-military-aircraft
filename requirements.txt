@@ -1,0 +1,13 @@
+# Dependencias (alem do PyTorch, instalado conforme o hardware - ver README).
+# Versoes efetivamente usadas na verificacao (Python 3.12.10, Windows 10):
+ultralytics==8.4.174
+timm==1.0.30
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+pillow==12.3.0
+pyyaml==6.0.3
+psutil==7.2.2
+pytest==9.1.1

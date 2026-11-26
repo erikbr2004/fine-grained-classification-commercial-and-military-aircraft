@@ -1,0 +1,8 @@
+# FASE 2 - DA6: melhor politica geometrica/fotometrica + UMA tecnica entre DA3, DA4 e DA5.
+# Regra pre-registrada: a melhor entre DA1 e DA2 e a melhor entre DA3-DA5, cada uma so se superar o DA0
+# com IC 95% da diferenca acima de zero (compare --referencia DA0). Se so uma das duas superar, o DA6 nao
+# e rodado. Substitua os dois marcadores abaixo pelos presets escolhidos (ex.: [DA1, DA3]).
+extends: ../config.yaml
+experiment_name: fase2_DA6
+use_selected_model: true
+augment_presets: [DA1, DA3] #[PREENCHER_DA1_OU_DA2, PREENCHER_DA3_DA4_OU_DA5]

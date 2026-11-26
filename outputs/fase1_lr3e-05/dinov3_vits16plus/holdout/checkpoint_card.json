@@ -1,0 +1,33 @@
+{
+ "timm_name": "vit_small_plus_patch16_dinov3.lvd1689m",
+ "pretrained": true,
+ "architecture": "vit_small_plus_patch16_dinov3",
+ "tag": "lvd1689m",
+ "hf_hub_id": "timm/vit_small_plus_patch16_dinov3.lvd1689m",
+ "license": "dinov3-license",
+ "input_size": [
+  3,
+  256,
+  256
+ ],
+ "test_input_size": null,
+ "crop_pct": 1.0,
+ "interpolation": "bicubic",
+ "mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "std": [
+  0.229,
+  0.224,
+  0.225
+ ],
+ "num_classes_original": 0,
+ "global_pool": "token",
+ "drop_path_rate": 0.1,
+ "weights_file": "C:\\Users\\ConveX\\.cache\\huggingface\\hub\\models--timm--vit_small_plus_patch16_dinov3.lvd1689m\\snapshots\\c35074f0e1a65242948168c9358ce26705c4deb2\\model.safetensors",
+ "weights_sha256": "423e7b4b1103de4100a5c19a436cc00f1a994d82835ed51623b209ccfd1e9615",
+ "weights_bytes": 114750056,
+ "hf_revision": "c35074f0e1a65242948168c9358ce26705c4deb2"
+}

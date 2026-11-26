@@ -1,0 +1,31 @@
+{
+ "imagens_validas": 52381,
+ "classes": 77,
+ "conteudos_unicos": 45510,
+ "grupos_independentes": 28199,
+ "maior_classe": [
+  "comercial",
+  6538
+ ],
+ "menor_classe": [
+  "B21",
+  163
+ ],
+ "razao_maior_menor": 40.1,
+ "duplicatas_exatas_conjuntos": 6867,
+ "fotos_com_varios_recortes": 6560,
+ "fotos_com_recortes_de_classes_diferentes": 2202,
+ "militares_lado_menor_quantis_px": {
+  "0.1": 50.0,
+  "0.25": 92.5,
+  "0.5": 209.0,
+  "0.75": 458.0,
+  "0.9": 842.0
+ },
+ "militares_pct_lado_menor_<64px": 14.84,
+ "militares_pct_lado_menor_<112px": 30.32,
+ "militares_pct_lado_menor_<224px": 52.15,
+ "comercial_pct_lado_menor_<224px": 0.0,
+ "militares_pct_proporcao_>2:1": 54.28,
+ "observacao": "Diferencas sistematicas de resolucao entre a classe comercial e as militares podem servir de atalho ao modelo (hipotese nao testada); imagens alongadas sao a razao do letterbox."
+}

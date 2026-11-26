@@ -1,0 +1,5 @@
+08:46:59 INFO aircmp.runner: [teste revelado] fase2_DA4_retimm/convnext_tiny/holdout macroF1=0.8537
+08:47:33 INFO aircmp.runner: [teste revelado] fase2_DA5_gbgm/convnext_tiny/holdout macroF1=0.8045
+08:48:10 INFO aircmp.runner: [teste revelado] fase2_DA6_emenda/convnext_tiny/holdout macroF1=0.8674
+08:48:46 INFO aircmp.runner: [teste revelado] final_otimizado_emenda_seed43/convnext_tiny/holdout macroF1=0.8603
+08:49:21 INFO aircmp.runner: [teste revelado] final_otimizado_emenda_seed44/convnext_tiny/holdout macroF1=0.8658

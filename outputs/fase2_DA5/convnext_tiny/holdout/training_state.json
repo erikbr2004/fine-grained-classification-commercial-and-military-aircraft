@@ -1,0 +1,11 @@
+{
+ "epoch": 50,
+ "best": 0.8441478082241733,
+ "best_epoch": 47,
+ "bad_epochs": 3,
+ "train_seconds": 6079.618349600118,
+ "stopped_early": false,
+ "amp_skipped_steps": 5,
+ "peak_gpu_memory_mb": 8365.462890625,
+ "finished": true
+}

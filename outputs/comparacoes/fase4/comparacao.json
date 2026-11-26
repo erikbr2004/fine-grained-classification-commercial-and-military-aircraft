@@ -1,0 +1,185 @@
+{
+ "split": "val",
+ "runs": [
+  {
+   "name": "REF",
+   "experiment": "fase1_lr3e-04",
+   "model": "convnext_tiny",
+   "dir": "C:\\Users\\ConveX\\Desktop\\tcc2\\aircraft-comparison\\outputs\\fase1_lr3e-04\\convnext_tiny\\holdout"
+  },
+  {
+   "name": "INTEGRADO",
+   "experiment": "fase2_DA6",
+   "model": "convnext_tiny",
+   "dir": "C:\\Users\\ConveX\\Desktop\\tcc2\\aircraft-comparison\\outputs\\fase2_DA6\\convnext_tiny\\holdout"
+  }
+ ],
+ "points": {
+  "REF#0": {
+   "f1_macro": 0.8331459271762734,
+   "accuracy": 0.8506361323155216,
+   "balanced_accuracy": 0.8319135999847658,
+   "precision_macro": 0.8396786106850187,
+   "recall_macro": 0.8319135999847658,
+   "f1_weighted": 0.8501623189900934,
+   "minority_f1_macro": 0.8239058074351039
+  },
+  "INTEGRADO#1": {
+   "f1_macro": 0.8643904504379175,
+   "accuracy": 0.8796437659033078,
+   "balanced_accuracy": 0.8684931286690677,
+   "precision_macro": 0.8657941464442506,
+   "recall_macro": 0.8684931286690677,
+   "f1_weighted": 0.8793797009803311,
+   "minority_f1_macro": 0.850643186591642
+  }
+ },
+ "bootstrap": {
+  "method": "bootstrap percentil, 1000 reamostras, unidade=group, nivel=0.95",
+  "models": {
+   "REF#0": {
+    "accuracy": {
+     "point": 0.8506361323155216,
+     "ci_low": 0.8406275201414826,
+     "ci_high": 0.8600945546679325
+    },
+    "balanced_accuracy": {
+     "point": 0.8319135999847658,
+     "ci_low": 0.8196059288732254,
+     "ci_high": 0.843134542107745
+    },
+    "f1_macro": {
+     "point": 0.8331459271762734,
+     "ci_low": 0.8194636243203012,
+     "ci_high": 0.8430934719700952
+    },
+    "precision_macro": {
+     "point": 0.8396786106850187,
+     "ci_low": 0.8281400742859448,
+     "ci_high": 0.8512474040526109
+    },
+    "recall_macro": {
+     "point": 0.8319135999847658,
+     "ci_low": 0.8196059288732254,
+     "ci_high": 0.843134542107745
+    },
+    "f1_weighted": {
+     "point": 0.8501623189900934,
+     "ci_low": 0.8400942124118612,
+     "ci_high": 0.8594917992675881
+    }
+   },
+   "INTEGRADO#1": {
+    "accuracy": {
+     "point": 0.8796437659033078,
+     "ci_low": 0.8705477792588353,
+     "ci_high": 0.888439374775798
+    },
+    "balanced_accuracy": {
+     "point": 0.8684931286690677,
+     "ci_low": 0.8565784345801614,
+     "ci_high": 0.8792992093452923
+    },
+    "f1_macro": {
+     "point": 0.8643904504379175,
+     "ci_low": 0.8513491845753288,
+     "ci_high": 0.8738816443692942
+    },
+    "precision_macro": {
+     "point": 0.8657941464442506,
+     "ci_low": 0.8548435847376634,
+     "ci_high": 0.8766607568465475
+    },
+    "recall_macro": {
+     "point": 0.8684931286690677,
+     "ci_low": 0.8565784345801614,
+     "ci_high": 0.8792992093452923
+    },
+    "f1_weighted": {
+     "point": 0.8793797009803311,
+     "ci_low": 0.8701093587761372,
+     "ci_high": 0.8883480316221135
+    }
+   }
+  },
+  "differences": {
+   "REF#0 - INTEGRADO#1": {
+    "accuracy": {
+     "point": -0.02900763358778624,
+     "ci_low": -0.03653135560884404,
+     "ci_high": -0.020171178807466498,
+     "p_boot_two_sided": 0.0
+    },
+    "balanced_accuracy": {
+     "point": -0.03657952868430192,
+     "ci_low": -0.04800723670668464,
+     "ci_high": -0.024779870591010927,
+     "p_boot_two_sided": 0.0
+    },
+    "f1_macro": {
+     "point": -0.031244523261644064,
+     "ci_low": -0.04196026806154732,
+     "ci_high": -0.01915722459624171,
+     "p_boot_two_sided": 0.0
+    },
+    "precision_macro": {
+     "point": -0.026115535759231867,
+     "ci_low": -0.03703649041278255,
+     "ci_high": -0.01327755780343149,
+     "p_boot_two_sided": 0.0
+    },
+    "recall_macro": {
+     "point": -0.03657952868430192,
+     "ci_low": -0.04800723670668464,
+     "ci_high": -0.024779870591010927,
+     "p_boot_two_sided": 0.0
+    },
+    "f1_weighted": {
+     "point": -0.029217381990237712,
+     "ci_low": -0.036916377014988844,
+     "ci_high": -0.020209825069889987,
+     "p_boot_two_sided": 0.0
+    }
+   }
+  }
+ },
+ "decision": {
+  "winner": "INTEGRADO",
+  "tied": [
+   "INTEGRADO"
+  ],
+  "trace": [
+   "Maior F1 macro: INTEGRADO (0.8644).",
+   "Nenhum empate tecnico: decisao pelo criterio primario."
+  ],
+  "vs_reference": [
+   {
+    "configuracao": "INTEGRADO",
+    "diferenca F1 macro": 0.031244523261644064,
+    "IC 95%": "[+0.0192; +0.0420]",
+    "supera a referencia (IC > 0)": "sim"
+   }
+  ]
+ },
+ "minority_classes": [
+  "B21",
+  "KIZILELMA",
+  "KAAN",
+  "TB001",
+  "KJ600",
+  "An225",
+  "An22",
+  "KF21",
+  "Z19",
+  "YF23",
+  "AKINCI",
+  "WZ7",
+  "Ka27",
+  "XB70",
+  "An72",
+  "C390",
+  "Mi28",
+  "An124",
+  "E7"
+ ]
+}

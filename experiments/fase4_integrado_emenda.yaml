@@ -1,0 +1,10 @@
+# FASE 4 (emenda de 11/11/2026) - integracao: arquitetura escolhida + DA6 da emenda [DA1, DA4] (vencedor da Fase 2
+# em outputs/comparacoes/fase2_emenda_com_DA6: F1 macro 0,8701, todos os ICs excluem zero) + Cross-Entropy (Fase 3,
+# inalterada). Com a CE, coincide com o treino fase2_DA6_emenda (mesmo hash) e nao precisa ser rodado; os treinos
+# finais do modelo otimizado da emenda herdam daqui. O fase4_integrado.yaml ([DA1, DA3]) fica como registro do
+# 1o congelamento.
+extends: ../config.yaml
+experiment_name: fase4_integrado_emenda
+use_selected_model: true
+augment_presets: [DA1, DA4]
+loss: {type: ce}

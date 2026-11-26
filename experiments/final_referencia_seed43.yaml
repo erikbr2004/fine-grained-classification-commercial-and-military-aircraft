@@ -1,0 +1,5 @@
+# COMPARACAO FINAL - arquitetura escolhida na configuracao de referencia (DA0 + CE), semente 43.
+extends: ../config.yaml
+experiment_name: final_referencia_seed43
+seed: 43
+use_selected_model: true

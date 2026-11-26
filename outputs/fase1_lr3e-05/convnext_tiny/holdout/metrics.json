@@ -1,0 +1,135 @@
+{
+ "metrics": {
+  "n_samples": 7858,
+  "accuracy": 0.779333163654874,
+  "balanced_accuracy": 0.7520305008812092,
+  "precision_macro": 0.7527527489468018,
+  "recall_macro": 0.7520305008812092,
+  "f1_macro": 0.7486760315148432,
+  "precision_micro": 0.779333163654874,
+  "recall_micro": 0.779333163654874,
+  "f1_micro": 0.779333163654874,
+  "precision_weighted": 0.7846824050112454,
+  "recall_weighted": 0.779333163654874,
+  "f1_weighted": 0.7793362829407775,
+  "top5_accuracy": 0.9233901756172054,
+  "n_classes_present": 77,
+  "roc_auc_ovr_macro": 0.9903180156686416,
+  "average_precision_macro": 0.8264360008784415,
+  "average_precision_micro": 0.856226108880271,
+  "roc_auc_ovr_micro": 0.9908568195604462,
+  "log_loss": 0.9483445284890917
+ },
+ "error_analysis_summary": {
+  "militar_previsto_como_comercial": {
+   "count": 7,
+   "of_military": 6877,
+   "rate": 0.0010178857059764432
+  },
+  "comercial_previsto_como_militar": {
+   "count": 4,
+   "of_commercial": 981,
+   "rate": 0.004077471967380225
+  },
+  "militar_confundido_com_outro_militar": {
+   "count": 1723,
+   "of_military": 6877,
+   "rate": 0.25054529591391594
+  },
+  "total_errors": 1734,
+  "error_breakdown_pct": {
+   "militar->comercial": 0.40369088811995385,
+   "comercial->militar": 0.2306805074971165,
+   "militar->outro militar": 99.36562860438293
+  }
+ },
+ "notes": {
+  "roc_auc/average_precision": "one-vs-rest por classe a partir das probabilidades softmax; classe sem exemplos positivos no conjunto -> NaN (nao aplicavel); macro = media das classes aplicaveis",
+  "micro": "em classificacao multiclasse de rotulo unico, precisao/recall/F1 micro = acuracia",
+  "balanced_accuracy": "media do recall por classe"
+ },
+ "timing": {
+  "val_pass_seconds_incl_io": 10.242914000002202,
+  "val_ms_per_image_incl_io": 1.3031697201020613,
+  "train_seconds_total": 4716.280857699938,
+  "epochs_run": 41,
+  "best_epoch": 31,
+  "stopped_early": true,
+  "lr_at_stop_over_max": 0.09014638807853889,
+  "forward_ms_per_image_bs1": 4.266545000427868,
+  "forward_ms_per_image_bs64": 1.1228014843709389,
+  "latency_note": "medida rapida (forward puro, tensores aleatorios); a medicao do protocolo (P50/P95, pipeline completo, CPU e GPU) e feita pelo comando benchmark",
+  "test_pass_seconds_incl_io": 32.21694600000046
+ },
+ "model_info": {
+  "source": "timm.create_model('convnext_tiny.fb_in1k', pretrained=True, num_classes=77, {'drop_path_rate': 0.1})",
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ],
+  "pretraining": "fb_in1k / timm/convnext_tiny.fb_in1k",
+  "params_total": 27879341,
+  "params_trainable": 27879341,
+  "state_dict_mb": 106.35124588012695
+ },
+ "memory": {
+  "peak_gpu_memory_train_mb": 8365.3056640625,
+  "process_rss_mb": 2817.65625,
+  "best_checkpoint_mb": 106.41768169403076
+ },
+ "run": {
+  "model": "convnext_tiny",
+  "label": "ConvNeXt-Tiny",
+  "run_id": "holdout",
+  "seed": 42,
+  "n_train": 36663,
+  "n_val": 7860,
+  "n_test": 7858,
+  "quick_mode": false,
+  "config_hash": "be47fbc46f4f6f99",
+  "test_policy": "sealed"
+ },
+ "checkpoint_card": {
+  "timm_name": "convnext_tiny.fb_in1k",
+  "pretrained": true,
+  "architecture": "convnext_tiny",
+  "tag": "fb_in1k",
+  "hf_hub_id": "timm/convnext_tiny.fb_in1k",
+  "license": "apache-2.0",
+  "input_size": [
+   3,
+   224,
+   224
+  ],
+  "test_input_size": [
+   3,
+   288,
+   288
+  ],
+  "crop_pct": 0.875,
+  "interpolation": "bicubic",
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ],
+  "num_classes_original": 1000,
+  "global_pool": null,
+  "drop_path_rate": 0.1,
+  "weights_file": "C:\\Users\\ConveX\\.cache\\huggingface\\hub\\models--timm--convnext_tiny.fb_in1k\\snapshots\\b43a6303c9fcf176d2d707478a128c2c91e93528\\model.safetensors",
+  "weights_sha256": "08b9dc9c3a3a29421de7996761e176501896d1ae7fc3085cf56a643772329276",
+  "weights_bytes": 114374272,
+  "hf_revision": "b43a6303c9fcf176d2d707478a128c2c91e93528"
+ }
+}

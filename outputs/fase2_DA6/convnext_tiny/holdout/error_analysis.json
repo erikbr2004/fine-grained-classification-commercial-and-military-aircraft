@@ -1,0 +1,211 @@
+{
+ "militar_previsto_como_comercial": {
+  "count": 1,
+  "of_military": 6877,
+  "rate": 0.00014541224371092046
+ },
+ "comercial_previsto_como_militar": {
+  "count": 1,
+  "of_commercial": 981,
+  "rate": 0.0010193679918450561
+ },
+ "militar_confundido_com_outro_militar": {
+  "count": 958,
+  "of_military": 6877,
+  "rate": 0.1393049294750618
+ },
+ "total_errors": 960,
+ "error_breakdown_pct": {
+  "militar->comercial": 0.10416666666666667,
+  "comercial->militar": 0.10416666666666667,
+  "militar->outro militar": 99.79166666666667
+ },
+ "military_to_commercial_by_class": [
+  {
+   "class": "F18",
+   "support": 285,
+   "pred_comercial": 1,
+   "rate": 0.0035087719298245615
+  },
+  {
+   "class": "A10",
+   "support": 134,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "A400M",
+   "support": 97,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "AG600",
+   "support": 57,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "AH64",
+   "support": 100,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "AKINCI",
+   "support": 37,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "An124",
+   "support": 49,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "An22",
+   "support": 33,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "An225",
+   "support": 32,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "An72",
+   "support": 45,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "AV8B",
+   "support": 84,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "B1",
+   "support": 115,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "B2",
+   "support": 101,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "B21",
+   "support": 24,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "B52",
+   "support": 111,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "Be200",
+   "support": 60,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "C130",
+   "support": 253,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "C17",
+   "support": 127,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "C2",
+   "support": 140,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "C390",
+   "support": 46,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "C5",
+   "support": 76,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "CH47",
+   "support": 72,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "CL415",
+   "support": 76,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "E2",
+   "support": 87,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "E7",
+   "support": 49,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "EF2000",
+   "support": 141,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "F117",
+   "support": 72,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "F14",
+   "support": 98,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "F15",
+   "support": 250,
+   "pred_comercial": 0,
+   "rate": 0.0
+  },
+  {
+   "class": "F16",
+   "support": 324,
+   "pred_comercial": 0,
+   "rate": 0.0
+  }
+ ],
+ "commercial_predicted_as": [
+  {
+   "class": "E7",
+   "count": 1
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+# FASE 1 - piloto de learning rate e selecao de arquitetura (DA0 + Cross-Entropy).
+# As 4 arquiteturas treinam com lr = 1e-04. Para cada arquitetura, o learning rate escolhido e o de
+# maior F1 macro de validacao entre os 4 valores da grade (diferenca < 0,5 ponto -> menor lr); esse
+# treino ja e o resultado da arquitetura na Fase 1 (nao ha treino extra).
+extends: ../config.yaml
+experiment_name: fase1_lr1e-04
+train:
+  lr: 1.0e-04
+models:                 # forca o lr da grade mesmo que models.<m>.lr ja tenha sido preenchido
+  resnet50: {lr: null}
+  convnext_tiny: {lr: null}
+  mobilenetv4_conv_medium: {lr: null}
+  dinov3_vits16plus: {lr: null}

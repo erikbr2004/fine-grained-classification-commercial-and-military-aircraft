@@ -1,0 +1,5 @@
+# COMPARACAO FINAL (emenda de 11/11/2026) - modelo otimizado (configuracao de fase4_integrado_emenda.yaml), semente 43.
+# Substitui o final_otimizado_seed43 ([DA1, DA3]), que fica como registro do 1o congelamento.
+extends: fase4_integrado_emenda.yaml
+experiment_name: final_otimizado_emenda_seed43
+seed: 43

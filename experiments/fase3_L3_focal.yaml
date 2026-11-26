@@ -1,0 +1,5 @@
+# FASE 3 - L3: Focal Loss com gamma = 2 e sem ponderacao por classe (DA0, amostragem natural).
+extends: ../config.yaml
+experiment_name: fase3_L3_focal
+use_selected_model: true
+loss: {type: focal, focal_gamma: 2.0, focal_alpha: null}

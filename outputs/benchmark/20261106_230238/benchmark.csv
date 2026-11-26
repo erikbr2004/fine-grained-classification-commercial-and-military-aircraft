@@ -1,0 +1,9 @@
+modelo,dispositivo,precisao,parametros,forward lote 1 P50 (ms),forward lote 1 P95 (ms),pipeline lote 1 P50 (ms),pipeline lote 1 P95 (ms),P95 <= 100 ms,img/s lote 1,img/s lote 32,img/s lote 128,pico VRAM inferencia (MB),RAM do processo (MB),pesos fp32 (MB),checkpoint (MB)
+ResNet-50,cuda,float16,23665805,4.29,4.67,7.53,16.83,sim,273.3,3375.2,2888.5,879.0,1029,90.5,
+ResNet-50,cpu,float32,23665805,14.84,16.43,17.81,25.83,sim,68.3,80.2,,,1563,90.5,
+ConvNeXt-Tiny,cuda,float16,27879341,5.98,6.45,8.14,17.34,sim,196.8,902.2,878.9,1289.0,1611,106.4,
+ConvNeXt-Tiny,cpu,float32,27879341,969.29,1093.27,979.57,1215.35,nao,1.1,4.8,,,1840,106.4,
+MobileNetV4-Conv-Medium,cuda,bfloat16,8533149,7.06,7.92,9.14,18.31,sim,146.8,1744.8,1507.0,650.0,1979,32.8,
+MobileNetV4-Conv-Medium,cpu,float32,8533149,19.02,19.76,21.16,28.6,sim,53.0,320.6,,,2059,32.8,
+DINOv3 ViT-S+/16,cuda,bfloat16,28712909,7.41,8.2,9.31,18.7,sim,142.8,2150.9,2055.1,771.0,2015,109.5,
+DINOv3 ViT-S+/16,cpu,float32,28712909,502.6,564.65,514.05,564.05,nao,2.0,3.2,,,2084,109.5,

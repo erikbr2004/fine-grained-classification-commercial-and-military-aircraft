@@ -1,0 +1,131 @@
+{
+ "metrics": {
+  "n_samples": 7858,
+  "accuracy": 0.8222193942479002,
+  "balanced_accuracy": 0.7893242723828029,
+  "precision_macro": 0.8046865781302874,
+  "recall_macro": 0.7893242723828029,
+  "f1_macro": 0.7926271523718916,
+  "precision_micro": 0.8222193942479002,
+  "recall_micro": 0.8222193942479002,
+  "f1_micro": 0.8222193942479002,
+  "precision_weighted": 0.8270844718014203,
+  "recall_weighted": 0.8222193942479002,
+  "f1_weighted": 0.8216772962960334,
+  "top5_accuracy": 0.9498600152710613,
+  "n_classes_present": 77,
+  "roc_auc_ovr_macro": 0.9923791966652363,
+  "average_precision_macro": 0.8600570279762257,
+  "average_precision_micro": 0.8942904615931728,
+  "roc_auc_ovr_micro": 0.9938852101569752,
+  "log_loss": 0.8977391207861556
+ },
+ "error_analysis_summary": {
+  "militar_previsto_como_comercial": {
+   "count": 5,
+   "of_military": 6877,
+   "rate": 0.0007270612185546024
+  },
+  "comercial_previsto_como_militar": {
+   "count": 2,
+   "of_commercial": 981,
+   "rate": 0.0020387359836901123
+  },
+  "militar_confundido_com_outro_militar": {
+   "count": 1390,
+   "of_military": 6877,
+   "rate": 0.20212301875817945
+  },
+  "total_errors": 1397,
+  "error_breakdown_pct": {
+   "militar->comercial": 0.35790980672870437,
+   "comercial->militar": 0.14316392269148176,
+   "militar->outro militar": 99.49892627057982
+  }
+ },
+ "notes": {
+  "roc_auc/average_precision": "one-vs-rest por classe a partir das probabilidades softmax; classe sem exemplos positivos no conjunto -> NaN (nao aplicavel); macro = media das classes aplicaveis",
+  "micro": "em classificacao multiclasse de rotulo unico, precisao/recall/F1 micro = acuracia",
+  "balanced_accuracy": "media do recall por classe"
+ },
+ "timing": {
+  "val_pass_seconds_incl_io": 6.059240099973977,
+  "val_ms_per_image_incl_io": 0.7708956870195899,
+  "train_seconds_total": 2923.7363946000405,
+  "epochs_run": 50,
+  "best_epoch": 48,
+  "stopped_early": false,
+  "lr_at_stop_over_max": 0.010000000000000002,
+  "forward_ms_per_image_bs1": 7.434490000014193,
+  "forward_ms_per_image_bs64": 0.45464875001925975,
+  "latency_note": "medida rapida (forward puro, tensores aleatorios); a medicao do protocolo (P50/P95, pipeline completo, CPU e GPU) e feita pelo comando benchmark",
+  "test_pass_seconds_incl_io": 24.2262426999514
+ },
+ "model_info": {
+  "source": "timm.create_model('vit_small_plus_patch16_dinov3.lvd1689m', pretrained=True, num_classes=77, {'drop_path_rate': 0.1, 'global_pool': 'token'})",
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ],
+  "pretraining": "lvd1689m / timm/vit_small_plus_patch16_dinov3.lvd1689m",
+  "params_total": 28712909,
+  "params_trainable": 28712909,
+  "state_dict_mb": 109.53105545043945
+ },
+ "memory": {
+  "peak_gpu_memory_train_mb": 8282.1025390625,
+  "process_rss_mb": 5695.21875,
+  "best_checkpoint_mb": 109.59717464447021
+ },
+ "run": {
+  "model": "dinov3_vits16plus",
+  "label": "DINOv3 ViT-S+/16",
+  "run_id": "holdout",
+  "seed": 42,
+  "n_train": 36663,
+  "n_val": 7860,
+  "n_test": 7858,
+  "quick_mode": false,
+  "config_hash": "65a5809ba388e480",
+  "test_policy": "sealed"
+ },
+ "checkpoint_card": {
+  "timm_name": "vit_small_plus_patch16_dinov3.lvd1689m",
+  "pretrained": true,
+  "architecture": "vit_small_plus_patch16_dinov3",
+  "tag": "lvd1689m",
+  "hf_hub_id": "timm/vit_small_plus_patch16_dinov3.lvd1689m",
+  "license": "dinov3-license",
+  "input_size": [
+   3,
+   256,
+   256
+  ],
+  "test_input_size": null,
+  "crop_pct": 1.0,
+  "interpolation": "bicubic",
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ],
+  "num_classes_original": 0,
+  "global_pool": "token",
+  "drop_path_rate": 0.1,
+  "weights_file": "C:\\Users\\ConveX\\.cache\\huggingface\\hub\\models--timm--vit_small_plus_patch16_dinov3.lvd1689m\\snapshots\\c35074f0e1a65242948168c9358ce26705c4deb2\\model.safetensors",
+  "weights_sha256": "423e7b4b1103de4100a5c19a436cc00f1a994d82835ed51623b209ccfd1e9615",
+  "weights_bytes": 114750056,
+  "hf_revision": "c35074f0e1a65242948168c9358ce26705c4deb2"
+ }
+}

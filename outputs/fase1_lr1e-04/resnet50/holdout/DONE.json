@@ -1,0 +1,24 @@
+{
+ "finished": "2026-11-06T06:30:20",
+ "val_metrics": {
+  "n_samples": 7860,
+  "accuracy": 0.817175572519084,
+  "balanced_accuracy": 0.7925213531127494,
+  "precision_macro": 0.8075343301530724,
+  "recall_macro": 0.7925213531127494,
+  "f1_macro": 0.7956796143869294,
+  "precision_micro": 0.817175572519084,
+  "recall_micro": 0.817175572519084,
+  "f1_micro": 0.817175572519084,
+  "precision_weighted": 0.8218424050644535,
+  "recall_weighted": 0.817175572519084,
+  "f1_weighted": 0.8165352857312614,
+  "top5_accuracy": 0.9430025445292621,
+  "n_classes_present": 77,
+  "roc_auc_ovr_macro": 0.9928227095656228,
+  "average_precision_macro": 0.8649139739927326,
+  "average_precision_micro": 0.8899410070948482,
+  "roc_auc_ovr_micro": 0.9943046508113221,
+  "log_loss": 0.923458592469573
+ }
+}

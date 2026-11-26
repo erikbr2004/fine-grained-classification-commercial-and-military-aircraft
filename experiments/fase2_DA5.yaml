@@ -1,0 +1,12 @@
+# FASE 2 - ablacao de augmentation: DA5 (oclusao guiada pelo conteudo: GBGM - Granular Ball Guided Masking,
+# Xia et al., 2025, arXiv:2512.21011). Em toda imagem de treino, apaga as regioes mais homogeneas da foto
+# (blocos de 32 -> 16 px; cerca de 14% da foto), preenchendo com a cor media.
+# EMENDA de 2026-11-11 (depois do 1o congelamento): substitui o CutMix (alfa = 1,0), que saiu do estudo. O treino
+# do CutMix continua em outputs/fase2_DA5; por isso este experimento tem outro nome (a pasta antiga tem DONE.json
+# e o treino seria pulado). Nao ha codigo oficial do GBGM: convencoes em aircmp/gbgm.py e no README (secao 15).
+# Arquitetura escolhida na Fase 1 (protocol.selected_model) com o seu learning rate (models.<m>.lr),
+# Cross-Entropy. A referencia DA0 e o proprio treino da arquitetura escolhida na Fase 1.
+extends: ../config.yaml
+experiment_name: fase2_DA5_gbgm
+use_selected_model: true
+augment_presets: [DA5]
